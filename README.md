@@ -1,5 +1,7 @@
 # Galaxy Flight Deck
 
+**Projeto de Hiddan.**
+
 **Seu painel de instrumentos do Star Citizen em uma segunda tela.**
 
 O **Galaxy Flight Deck (GFD)** é um painel local, com interface em português, que acompanha a telemetria do Star Citizen. Durante o voo, reúne instrumentos, estados dos sistemas e uma visualização 3D da nave. A pé ou em EVA, muda automaticamente para as informações disponíveis do jogador.
@@ -209,6 +211,8 @@ Para desabilitar a configuração persistida de telemetria, execute no PowerShel
 Depois, feche completamente o jogo e o RSI Launcher e abra novamente para aplicar a remoção.
 
 ## Projeto e créditos
+
+**Autoria e criação do Galaxy Flight Deck: Hiddan.**
 
 O Galaxy Flight Deck é um **projeto independente de fã, sem afiliação com a Cloud Imperium Games**. Geometria, marcas e nomes pertencem aos respectivos titulares.
 
