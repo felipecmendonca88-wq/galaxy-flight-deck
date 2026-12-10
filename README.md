@@ -2,6 +2,10 @@
 
 **Projeto de Hiddan.**
 
+> **Projeto de fã não oficial.** O GFD é desenvolvido de forma independente, sem afiliação, patrocínio ou aprovação da Cloud Imperium ou da RSI. Marcas, naves e outros elementos de Star Citizen pertencem aos respectivos titulares. Conheça o [site oficial do Star Citizen](https://robertsspaceindustries.com/).
+
+> **Antes de baixar:** esta é uma versão experimental. A autorização específica para a integração de telemetria e a redistribuição dos modelos incorporados permanece pendente de confirmação. Veja [Direitos e permissões](#direitos-e-permissões). Os avisos desta página não substituem as autorizações aplicáveis.
+
 **Seu painel de instrumentos do Star Citizen em uma segunda tela.**
 
 O **Galaxy Flight Deck (GFD)** é um painel local, com interface em português, que acompanha a telemetria do Star Citizen. Durante o voo, reúne instrumentos, estados dos sistemas e uma visualização 3D da nave. A pé ou em EVA, muda automaticamente para as informações disponíveis do jogador.
@@ -214,9 +218,32 @@ Depois, feche completamente o jogo e o RSI Launcher e abra novamente para aplica
 
 **Autoria e criação do Galaxy Flight Deck: Hiddan.**
 
-O Galaxy Flight Deck é um **projeto independente de fã, sem afiliação com a Cloud Imperium Games**. Geometria, marcas e nomes pertencem aos respectivos titulares.
+O crédito identifica a criação e a organização do painel GFD. Os modelos de naves, marcas, dados e componentes de terceiros conservam seus próprios titulares, créditos e condições de uso.
 
-O projeto utiliza componentes e referências da comunidade, incluindo **FleetYards / CIG** para os modelos de naves, **Three.js** para a visualização 3D, **SC Telemetry Deck** para o esquema de telemetria, **SCunpacked** para referências de classes e **MakeHuman Community** para os dados CC0 do avatar humano. As licenças e os componentes de terceiros acompanham o ZIP, nas pastas **Licencas** e **Terceiros**.
+## Direitos e permissões
 
-Este repositório publica os downloads, as imagens, as instruções e o histórico de versões. **O código-fonte do aplicativo GFD não faz parte deste repositório nem do pacote de download atual.**
+Conferência documental em **10 de dezembro de 2026**. As pendências abaixo não constituem uma declaração de infração nem uma certificação de conformidade.
 
+| Item | Situação verificada |
+| --- | --- |
+| Telemetria do jogo | Não foi localizada autorização oficial específica para esta integração do GFD. A [FAQ de código de fãs da RSI](https://support.robertsspaceindustries.com/hc/en-us/articles/115013196127-Fandom-FAQ-Videos-writing-and-more) informa que ferramentas de fãs não são automaticamente autorizadas e podem estar sujeitas a medidas previstas nos termos. |
+| Modelos de naves | O executável 0.1.0-beta.1 contém 12 modelos GLB. Não foi localizada permissão específica para sua redistribuição no GFD. A disponibilidade dos arquivos no FleetYards não comprova esse direito. A [política de fãs da RSI](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ) contém restrições sobre distribuição de modelos. |
+| Imagens e identidade visual | As capturas mostram uma interface de fã com dados simulados. Modelos e marcas exibidos continuam pertencendo aos respectivos titulares; as imagens não demonstram endosso da CIG/RSI. A identificação comunitária nas próprias imagens ainda precisa ser revisada conforme a [política de fãs](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
+
+A existência técnica da API, os créditos e a distribuição gratuita não substituem uma permissão quando ela for exigida. O uso deve ser avaliado conforme os [Termos de Serviço](https://robertsspaceindustries.com/en/tos/) e a [EULA](https://robertsspaceindustries.com/en/eula). Esta página não promete ausência de sanções nem garantia jurídica.
+
+## Componentes de terceiros
+
+| Componente ou referência | Crédito, licença e material disponível |
+| --- | --- |
+| Modelos e catálogo de naves | [FleetYards](https://fleetyards.net/) / CIG e respectivos titulares. A permissão para redistribuir os modelos permanece pendente de confirmação. |
+| Visualização 3D | Three.js e seus autores, licença MIT. Aviso em `Terceiros/vendor/THREE-LICENSE.txt` no ZIP. |
+| Decodificação dos modelos | Draco e seus autores, licença Apache-2.0, incluída em `Terceiros/vendor/draco/LICENSE`. |
+| Esquema de telemetria | [SC Telemetry Deck, de Sokren](https://github.com/Sokren/sc-telemetry-deck), distribuído upstream sob MPL-2.0. O arquivo `sc_extrait.desc` incluído foi conferido como idêntico ao upstream consultado. [Esquema legível](https://github.com/Sokren/sc-telemetry-deck/blob/2e307429786a830a991cdae64a26bfde86806012/schema/sc_extrait.proto), [descritor](https://github.com/Sokren/sc-telemetry-deck/blob/2e307429786a830a991cdae64a26bfde86806012/schema/sc_extrait.desc) e [licença dessa revisão](https://github.com/Sokren/sc-telemetry-deck/blob/2e307429786a830a991cdae64a26bfde86806012/LICENSE). Cópias do descritor e da licença acompanham o ZIP em `Terceiros/vendor`. |
+| Avatar humano | Dados CC0 do MakeHuman Community; texto CC0 em `Licencas/MAKEHUMAN-CC0.txt`. |
+| Referências de classes | [SCunpacked](https://github.com/StarCitizenWiki/scunpacked-data). |
+| Ambiente e bibliotecas do executável | Python, Tcl/Tk, grpcio, protobuf e demais componentes têm seus avisos e licenças na pasta `Licencas` do ZIP. |
+
+A licença MPL-2.0 preserva os direitos sobre as partes cobertas por ela, inclusive o acesso às fontes correspondentes. Isso não torna automaticamente todo o código próprio do GFD aberto. Consulte a [licença MPL-2.0](https://www.mozilla.org/en-US/MPL/2.0/) e seus [esclarecimentos](https://www.mozilla.org/en-US/MPL/2.0/FAQ/). Uma licença de software de terceiros também não concede, por si só, direitos sobre conteúdo da CIG.
+
+Este repositório publica os downloads, as imagens, as instruções e o histórico de versões. **O código-fonte próprio do aplicativo GFD não faz parte deste repositório nem do pacote de download atual.** As fontes dos componentes de terceiros seguem suas respectivas licenças.
