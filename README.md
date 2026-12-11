@@ -8,7 +8,7 @@
 
 **Seu painel de instrumentos do Star Citizen em uma segunda tela.**
 
-O **Galaxy Flight Deck (GFD)** é um painel local, com interface em português, que acompanha a telemetria do Star Citizen. Durante o voo, reúne instrumentos, estados dos sistemas e uma visualização 3D da nave. A pé ou em EVA, muda automaticamente para as informações disponíveis do jogador.
+O **Galaxy Flight Deck (GFD)** é um painel local, com interface em português e inglês, que acompanha a telemetria do Star Citizen. Durante o voo, reúne instrumentos, estados dos sistemas e uma visualização 3D da nave. A pé ou em EVA, muda automaticamente para as informações disponíveis do jogador.
 
 Foi pensado para ficar aberto no navegador de um segundo monitor, com os principais números em destaque e uma identidade visual que acompanha o fabricante da nave.
 
@@ -16,14 +16,14 @@ Foi pensado para ficar aberto no navegador de um segundo monitor, com os princip
 
 | Edição | Tamanho do ZIP | Modelos de naves | Download |
 | --- | --- | --- | --- |
-| **Leve** | **20,3 MB** | **Nenhum incluído.** Baixa no primeiro uso de cada nave e reutiliza o cache. | **[Baixar Leve](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.2/Galaxy-Flight-Deck-Leve-Windows.zip)** |
-| **Completa** | **728,6 MB** | **251 modelos** na pasta `Modelos`, ao lado do executável. | **[Baixar Completa](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.2/Galaxy-Flight-Deck-Completa-Windows.zip)** |
+| **Leve** | **20,3 MB** | **Nenhum incluído.** Baixa no primeiro uso de cada nave e reutiliza o cache. | **[Baixar Leve](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.3/Galaxy-Flight-Deck-Leve-Windows.zip)** |
+| **Completa** | **728,6 MB** | **251 modelos** na pasta `Modelos`, ao lado do executável. | **[Baixar Completa](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.3/Galaxy-Flight-Deck-Completa-Windows.zip)** |
 
 Escolha uma edição. As duas usam o mesmo programa, **sem modelos de naves dentro do EXE**. O avatar genérico do jogador, o catálogo, as fontes e a interface acompanham ambas. A Leve também exclui os 12 modelos que estavam incluídos na beta.1.
 
-**[Ver versões e mudanças](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[Checksums dos ZIPs](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.2/SHA256.txt)** · **[Lista dos 251 modelos e hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.2/MODELOS-Completa.json)**
+**[Ver versões e mudanças](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[Checksums dos ZIPs](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.3/SHA256.txt)** · **[Lista dos 251 modelos e hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.3/MODELOS-Completa.json)**
 
-Versão disponível: **0.1.0-beta.2**, uma versão de testes. O pacote é portátil e não exige instalar Python nem executar como administrador.
+Versão disponível: **0.1.0-beta.3**, uma versão de testes. O pacote é portátil e não exige instalar Python nem executar como administrador.
 
 ![GFD no modo nave: F7A Hornet Mk II, instrumentos, armas, contramedidas e assistências](docs/images/01-painel-anvil.jpg)
 
@@ -52,6 +52,10 @@ Se o navegador não abrir automaticamente, acesse **<http://127.0.0.1:8420/>** n
 
 A configuração inicial corresponde à variável de ambiente `GRPC_CLIENT_SERVER_ENABLED=true`, persistida somente para o usuário do Windows. Depois de aplicada, não é necessário refazer esse passo a cada abertura do painel.
 
+## Idioma do painel
+
+O lançador e o painel acompanham o **idioma de exibição do Windows**: inglês quando o Windows está em inglês, português nos demais casos. Nas configurações (⚙), escolha **Automático (Windows)**, **Português** ou **English**. A escolha manual do painel fica salva neste navegador.
+
 ## Como o GFD acompanha você
 
 | Situação no jogo | Comportamento do painel |
@@ -68,6 +72,7 @@ A seleção dos modos é automática. Ao sair do assento ou trocar de nave, o GF
 
 O modo nave dá destaque à **velocidade** e à **altitude**. Também apresenta, quando recebidos:
 
+- **Altura de radar**, em um cartão separado da altitude principal, quando recebida.
 - **Rumo**, com bússola e direção cardinal.
 - **Velocidade vertical**, com indicação de subida ou descida.
 - **Força G**.
@@ -79,6 +84,10 @@ O modo nave dá destaque à **velocidade** e à **altitude**. Também apresenta,
 Hidrogênio e boost mostram **—** antes da primeira leitura. Se o jogo deixar de enviá-los durante o uso da mesma nave, o último valor pode permanecer identificado como **ÚLTIMA LEITURA**. Sair do assento ou mudar de nave limpa essa referência.
 
 O indicador **QDRV** informa o estado recebido do drive quantum. Ele não confirma, sozinho, uma viagem em quantum ou a travessia de um ponto de salto.
+
+Quando a **altura de radar fica abaixo de 100 m** e o trem ainda não está completamente baixado, o indicador do **trem de pouso pisca vermelho**. O aviso cessa quando o trem está totalmente baixado ou a leitura sai dessa faixa. Em 100 m ele não dispara. Sem altura válida ou estado conhecido do trem, não há aviso; a altitude principal não substitui essa leitura.
+
+A regra foi conferida com telemetria simulada. A leitura de radar ainda precisa ser comparada em voo na build instalada.
 
 ## Sistemas e assistências
 
@@ -171,6 +180,8 @@ Fora do assento da nave, o GFD apresenta as informações pessoais disponíveis:
 
 O avatar humano 3D é genérico e ilustrativo. Suas poses acompanham os estados a pé, EVA e saúde zero; ele não reproduz a aparência do personagem, a armadura, lesões por membro ou a posição real do corpo. É possível arrastá-lo para girar e usar duplo clique para restaurar a vista.
 
+Ao receber uma **diminuição de saúde**, o avatar pessoal pisca vermelho duas vezes durante um segundo e volta à cor normal. A primeira leitura, cura, pacotes repetidos e retorno após perda de sinal não disparam o efeito. Com movimento reduzido, o vermelho permanece fixo durante esse segundo.
+
 Sem leitura da atmosfera, o painel não presume que o ambiente é respirável. O indicador de intoxicação não está disponível nesta interface, pois a leitura correspondente não foi transmitida na instalação verificada.
 
 ## Conexão e compatibilidade
@@ -242,7 +253,7 @@ Conferência documental em **10 de dezembro de 2026**. As pendências abaixo nã
 | Item | Situação verificada |
 | --- | --- |
 | Telemetria do jogo | Não foi localizada autorização oficial específica para esta integração do GFD. A [FAQ de código de fãs da RSI](https://support.robertsspaceindustries.com/hc/en-us/articles/115013196127-Fandom-FAQ-Videos-writing-and-more) informa que ferramentas de fãs não são automaticamente autorizadas e podem estar sujeitas a medidas previstas nos termos. |
-| Modelos de naves | Na **0.1.0-beta.2**, o EXE não contém modelos de naves. A Leve não inclui esses arquivos; a Completa distribui **251 GLBs externos ao EXE**. A permissão específica para redistribuir os modelos no GFD permanece não confirmada. A disponibilidade no FleetYards e a separação em outra pasta não comprovam esse direito. Consulte a [política de fãs da RSI](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
+| Modelos de naves | Na **0.1.0-beta.3**, o EXE não contém modelos de naves. A Leve não inclui esses arquivos; a Completa distribui **251 GLBs externos ao EXE**. A permissão específica para redistribuir os modelos no GFD permanece não confirmada. A disponibilidade no FleetYards e a separação em outra pasta não comprovam esse direito. Consulte a [política de fãs da RSI](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
 | Imagens e identidade visual | As capturas mostram uma interface de fã com dados simulados. Modelos e marcas exibidos continuam pertencendo aos respectivos titulares; as imagens não demonstram endosso da CIG/RSI. A identificação comunitária nas próprias imagens ainda precisa ser revisada conforme a [política de fãs](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
 
 A existência técnica da API, os créditos e a distribuição gratuita não substituem uma permissão quando ela for exigida. O uso deve ser avaliado conforme os [Termos de Serviço](https://robertsspaceindustries.com/en/tos/) e a [EULA](https://robertsspaceindustries.com/en/eula). Esta página não promete ausência de sanções nem garantia jurídica.
