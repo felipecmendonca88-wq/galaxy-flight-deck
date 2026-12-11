@@ -4,7 +4,7 @@
 
 > **Projeto de fã não oficial.** O GFD é desenvolvido de forma independente, sem afiliação, patrocínio ou aprovação da Cloud Imperium ou da RSI. Marcas, naves e outros elementos de Star Citizen pertencem aos respectivos titulares. Conheça o [site oficial do Star Citizen](https://robertsspaceindustries.com/).
 
-> **Antes de baixar:** esta é uma versão experimental. A autorização específica para a integração de telemetria e a redistribuição dos modelos incorporados permanece pendente de confirmação. Veja [Direitos e permissões](#direitos-e-permissões). Os avisos desta página não substituem as autorizações aplicáveis.
+> **Antes de baixar:** esta é uma versão experimental. A autorização específica para a integração de telemetria e a redistribuição dos modelos da edição Completa permanece pendente de confirmação. Veja [Direitos e permissões](#direitos-e-permissões). Os avisos desta página não substituem as autorizações aplicáveis.
 
 **Seu painel de instrumentos do Star Citizen em uma segunda tela.**
 
@@ -12,9 +12,18 @@ O **Galaxy Flight Deck (GFD)** é um painel local, com interface em português, 
 
 Foi pensado para ficar aberto no navegador de um segundo monitor, com os principais números em destaque e uma identidade visual que acompanha o fabricante da nave.
 
-**[Baixar para Windows 64 bits](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.1/Galaxy-Flight-Deck-Windows.zip)** · **[Ver versões e mudanças](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)**
+## Downloads para Windows
 
-Versão disponível: **0.1.0-beta.1**, uma versão de testes. O pacote é portátil e não exige instalar Python nem executar como administrador.
+| Edição | Tamanho do ZIP | Modelos de naves | Download |
+| --- | --- | --- | --- |
+| **Leve** | **20,3 MB** | **Nenhum incluído.** Baixa no primeiro uso de cada nave e reutiliza o cache. | **[Baixar Leve](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.2/Galaxy-Flight-Deck-Leve-Windows.zip)** |
+| **Completa** | **728,6 MB** | **251 modelos** na pasta `Modelos`, ao lado do executável. | **[Baixar Completa](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.2/Galaxy-Flight-Deck-Completa-Windows.zip)** |
+
+Escolha uma edição. As duas usam o mesmo programa, **sem modelos de naves dentro do EXE**. O avatar genérico do jogador, o catálogo, as fontes e a interface acompanham ambas. A Leve também exclui os 12 modelos que estavam incluídos na beta.1.
+
+**[Ver versões e mudanças](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[Checksums dos ZIPs](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.2/SHA256.txt)** · **[Lista dos 251 modelos e hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.2/MODELOS-Completa.json)**
+
+Versão disponível: **0.1.0-beta.2**, uma versão de testes. O pacote é portátil e não exige instalar Python nem executar como administrador.
 
 ![GFD no modo nave: F7A Hornet Mk II, instrumentos, armas, contramedidas e assistências](docs/images/01-painel-anvil.jpg)
 
@@ -28,11 +37,11 @@ Versão disponível: **0.1.0-beta.1**, uma versão de testes. O pacote é portá
 - Uma versão do jogo que disponibilize a API local de telemetria.
 - Um navegador com WebGL disponível para os modelos 3D.
 - Um segundo monitor é recomendado para acompanhar o painel enquanto joga.
-- Internet para baixar o programa e os modelos de nave que ainda não estejam incluídos ou em cache.
+- Internet para baixar o programa. Na edição Leve, o primeiro uso de cada modelo de nave exige download; depois, ele é reutilizado do cache. Na Completa, os 251 modelos do catálogo acompanham o pacote.
 
 ### Primeira execução
 
-1. **[Baixe o ZIP do GFD](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.1/Galaxy-Flight-Deck-Windows.zip)** e extraia a pasta **Galaxy Flight Deck** para o computador.
+1. Escolha **Leve** ou **Completa** na seção [Downloads para Windows](#downloads-para-windows) e extraia a pasta inteira. Na Completa, mantenha a pasta **Modelos** ao lado de **Galaxy Flight Deck.exe**.
 2. Abra **Galaxy Flight Deck.exe**.
 3. Na primeira configuração, o lançador habilita a telemetria para o seu usuário do Windows.
 4. **Feche completamente o Star Citizen e o RSI Launcher**, incluindo o ícone do launcher próximo ao relógio. Abra o launcher novamente e entre no jogo para aplicar a configuração.
@@ -121,7 +130,12 @@ Você pode:
 - Alternar entre as vistas **Perspectiva**, **Superior** e **Popa**.
 - Ativar a rotação automática.
 
-A vista superior é o padrão. Alguns modelos acompanham o pacote; os demais são baixados no primeiro acesso e reutilizados pelo cache local.
+A vista superior é o padrão.
+
+- **Leve:** não inclui nenhum arquivo de modelo de nave. Baixa o modelo quando a nave é identificada pela primeira vez e o guarda no cache.
+- **Completa:** inclui os **251 modelos deste catálogo** na pasta `Modelos`, ao lado do executável. Esses arquivos são carregados localmente, sem download durante o uso.
+- As duas edições reutilizam o cache existente. A Leve não apaga modelos já baixados. Na Completa, a pasta `Modelos` do pacote tem prioridade; se algum arquivo estiver ausente, o programa pode baixá-lo para o cache.
+- Os modelos de naves ficam fora do executável nas duas edições. O avatar humano ilustrativo continua incluído.
 
 O modelo é uma referência visual: não acompanha a atitude real da nave e não representa dano por peça. A existência de um modelo no catálogo não significa que ele tenha sido validado em todas as versões do jogo. Quando o arquivo não está disponível, o painel informa o problema e permite tentar carregá-lo novamente.
 
@@ -167,7 +181,8 @@ O GFD consulta a **API local de telemetria do Star Citizen** e atualiza a interf
 | --- | --- |
 | Painel no navegador | `http://127.0.0.1:8420/` |
 | Telemetria do jogo | `127.0.0.1:2942` |
-| Cache dos modelos adicionais | `%LOCALAPPDATA%\Galaxy Flight Deck\models` |
+| Cache dos modelos baixados | `%LOCALAPPDATA%\Galaxy Flight Deck\models` |
+| Modelos da edição Completa | Pasta `Modelos`, ao lado de `Galaxy Flight Deck.exe` |
 
 A instalação utilizada na verificação foi a **LIVE, build 4.10.201.48085**. A disponibilidade da API e de cada leitura depende da versão do Star Citizen; atualizações do jogo podem mudar campos ou desativar a telemetria. Essa verificação não garante compatibilidade com todas as builds.
 
@@ -181,7 +196,7 @@ Campos ausentes não significam automaticamente zero, desligado ou ambiente segu
 | O painel não abriu no navegador | Acesse `http://127.0.0.1:8420/` no mesmo PC e mantenha o lançador do GFD aberto. |
 | O modo nave não aparece | Sente-se na nave e aguarde a identificação do assento e do veículo pela telemetria. |
 | Um instrumento está ausente ou sem leitura | O jogo pode não estar enviando aquele campo. Isso não confirma um defeito ou valor zero na nave. |
-| O modelo 3D não carregou | Verifique a internet no primeiro download, a disponibilidade do modelo e o suporte a WebGL. Use **Recarregar modelo** quando o botão aparecer. |
+| O modelo 3D não carregou | Na Leve, verifique a internet no primeiro download. Na Completa, confira se a pasta `Modelos` foi extraída ao lado do EXE. Verifique também a disponibilidade do modelo e o suporte a WebGL. Use **Recarregar modelo** quando o botão aparecer. |
 | Uma atualização parece mostrar o painel antigo | Encerre a instância anterior do GFD antes de abrir o novo executável. Uma instância já em execução é reutilizada. |
 
 Para relatar um problema, **[abra uma issue](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/issues)** com a versão do GFD, a build do Star Citizen, a nave, o comportamento esperado e uma captura de tela, se possível. Remova informações pessoais antes de anexar arquivos.
@@ -190,7 +205,7 @@ Para relatar um problema, **[abra uma issue](https://github.com/felipecmendonca8
 
 **A atualização é manual nesta versão. O atualizador automático ainda não está implementado.**
 
-Consulte o **[histórico de versões](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)**, feche o GFD anterior, baixe o novo ZIP e extraia o pacote antes de abrir o novo executável. Os modelos adicionais em cache ficam separados do programa.
+Consulte o **[histórico de versões](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)**, feche o GFD anterior e baixe o novo ZIP da edição desejada. Extraia a pasta inteira antes de abrir o executável. Na Completa, mantenha `Modelos` junto ao programa. Os modelos baixados no cache continuam separados do pacote e podem ser reutilizados pelas duas edições.
 
 O arquivo **SHA256.txt**, disponível junto ao download, permite conferir a integridade do ZIP. Ele não substitui uma assinatura digital de editor; o executável atual não possui essa assinatura.
 
@@ -227,7 +242,7 @@ Conferência documental em **10 de dezembro de 2026**. As pendências abaixo nã
 | Item | Situação verificada |
 | --- | --- |
 | Telemetria do jogo | Não foi localizada autorização oficial específica para esta integração do GFD. A [FAQ de código de fãs da RSI](https://support.robertsspaceindustries.com/hc/en-us/articles/115013196127-Fandom-FAQ-Videos-writing-and-more) informa que ferramentas de fãs não são automaticamente autorizadas e podem estar sujeitas a medidas previstas nos termos. |
-| Modelos de naves | O executável 0.1.0-beta.1 contém 12 modelos GLB. Não foi localizada permissão específica para sua redistribuição no GFD. A disponibilidade dos arquivos no FleetYards não comprova esse direito. A [política de fãs da RSI](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ) contém restrições sobre distribuição de modelos. |
+| Modelos de naves | Na **0.1.0-beta.2**, o EXE não contém modelos de naves. A Leve não inclui esses arquivos; a Completa distribui **251 GLBs externos ao EXE**. A permissão específica para redistribuir os modelos no GFD permanece não confirmada. A disponibilidade no FleetYards e a separação em outra pasta não comprovam esse direito. Consulte a [política de fãs da RSI](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
 | Imagens e identidade visual | As capturas mostram uma interface de fã com dados simulados. Modelos e marcas exibidos continuam pertencendo aos respectivos titulares; as imagens não demonstram endosso da CIG/RSI. A identificação comunitária nas próprias imagens ainda precisa ser revisada conforme a [política de fãs](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
 
 A existência técnica da API, os créditos e a distribuição gratuita não substituem uma permissão quando ela for exigida. O uso deve ser avaliado conforme os [Termos de Serviço](https://robertsspaceindustries.com/en/tos/) e a [EULA](https://robertsspaceindustries.com/en/eula). Esta página não promete ausência de sanções nem garantia jurídica.
