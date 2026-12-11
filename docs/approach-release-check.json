@@ -1,0 +1,32 @@
+{
+  "version": "0.1.0-beta.4",
+  "javascriptTests": 39,
+  "pythonTests": 49,
+  "browserConfigurations": 5,
+  "frozenSelfTests": [
+    "executable",
+    "Leve",
+    "Completa"
+  ],
+  "embeddedShipGlbs": 0,
+  "packagedAssetsMatchTestedSource": true,
+  "packages": [
+    {
+      "edition": "Leve",
+      "file": "Galaxy-Flight-Deck-Leve-Windows.zip",
+      "bytes": 20339118,
+      "sha256": "67d4c994b40ff9f9daa83d77371551c5893feea6099bc28fc18cbf457266e279",
+      "modelCount": 0,
+      "exeSha256": "39c7b4572814cdbe87b1f9f1f271d5ba64d1c6ff50984affba8825c054b21481"
+    },
+    {
+      "edition": "Completa",
+      "file": "Galaxy-Flight-Deck-Completa-Windows.zip",
+      "bytes": 728647636,
+      "sha256": "d3674c1e6791d77f51aeb76f59d8bc841d6646fba3a7801d9fd5a9481868f7de",
+      "modelCount": 251,
+      "exeSha256": "39c7b4572814cdbe87b1f9f1f271d5ba64d1c6ff50984affba8825c054b21481"
+    }
+  ],
+  "realFlightValidation": "pending"
+}

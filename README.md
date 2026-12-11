@@ -18,14 +18,14 @@
 
 | Edition | ZIP size | Ship models | Download |
 | --- | --- | --- | --- |
-| **Lite (Leve)** | **20.3 MB** | **None included.** The model downloads the first time its ship is identified and is then cached. | **[Download Lite](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.3/Galaxy-Flight-Deck-Leve-Windows.zip)** |
-| **Complete (Completa)** | **728.6 MB** | **251 models** in the `Modelos` folder next to the executable. Uses local files first; an internet connection may be needed for a missing model. | **[Download Complete](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.3/Galaxy-Flight-Deck-Completa-Windows.zip)** |
+| **Lite (Leve)** | **20.3 MB** | **None included.** The model downloads the first time its ship is identified and is then cached. | **[Download Lite](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.4/Galaxy-Flight-Deck-Leve-Windows.zip)** |
+| **Complete (Completa)** | **728.6 MB** | **251 models** in the `Modelos` folder next to the executable. Uses local files first; an internet connection may be needed for a missing model. | **[Download Complete](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.4/Galaxy-Flight-Deck-Completa-Windows.zip)** |
 
 Both editions use the same program, with **no ship models embedded in the EXE**. Both include the generic player avatar, catalog, fonts, and interface. Lite also excludes the 12 models included in beta.1.
 
-**[Release history](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[ZIP checksums](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.3/SHA256.txt)** · **[List of 251 models and hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.3/MODELOS-Completa.json)**
+**[Release history](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[ZIP checksums](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.4/SHA256.txt)** · **[List of 251 models and hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.4/MODELOS-Completa.json)**
 
-Current version: **0.1.0-beta.3**, a test release. The package is portable and does not require Python or administrator privileges.
+Current version: **0.1.0-beta.4**, a test release. The package is portable and does not require Python or administrator privileges.
 
 ![GFD in ship mode: F7A Hornet Mk II, instruments, weapons, countermeasures, and flight assists](docs/images/01-painel-anvil.jpg)
 
@@ -91,9 +91,9 @@ The **landing gear indicator flashes red** when **radar altitude is below 100 m*
 
 This rule was checked using simulated telemetry. The radar altitude reading still needs an in-flight comparison on the installed build.
 
-### Automatic Approach module — development preview
+### Automatic Approach module — beta.4
 
-**Implemented in development; not included in the current beta.3 downloads.** Approach is a separate automatic module. The existing Flight module keeps its layout and resumes when Approach ends.
+**Included in both beta.4 ZIP downloads: Lite and Complete.** Approach is a separate automatic module. The existing Flight module keeps its layout and resumes when Approach ends.
 
 - **Enter:** seated in an identified ship, with valid radar height **below 150 m** and a valid negative vertical speed (descending).
 - **Stay:** leveling off, climbing, losing only the vertical-speed reading, or moving between **150 and 180 m inclusive** keeps an already active Approach module open.
@@ -101,13 +101,13 @@ This rule was checked using simulated telemetry. The radar altitude reading stil
 
 Radar height becomes the largest number, next to vertical speed, its unit, arrow, and reported direction. Zero shows level flight; an unavailable value shows no climb or descent. A full-width landing gear strip shows **UP**, **IN TRANSIT**, **DOWN**, or **NO DATA**, based on telemetry. Known gear that is not fully down is amber until the existing independent warning rule applies: red **strictly below 100 m**, never at exactly 100 m, with fully lowered gear, or with unknown gear state. The same gear indicator is reused; no second alert is added.
 
-Heading stays compact at the top. Speed and primary altitude move to a secondary row; the smaller 3D model retains its controls, with reserves, systems, and assists below. Active ship warnings remain visible. Manufacturer colors and typography, English/Portuguese localization, reduced-motion preferences, and narrow-screen reflow are preserved. The olive color in this preview belongs to the Anvil theme.
+Heading stays compact at the top. Speed and primary altitude move to a secondary row; the smaller 3D model retains its controls, with reserves, systems, and assists below. Active ship warnings remain visible. Manufacturer colors and typography, English/Portuguese localization, reduced-motion preferences, and narrow-screen reflow are preserved. The olive color in this screenshot belongs to the Anvil theme.
 
 ![Approach in English at 1920×1080, with simulated telemetry](docs/images/06-approach-en-1920.png)
 
-*Development preview using simulated telemetry: radar height 128 m, descent 4.2 m/s, gear up in amber, and the landing gear warning inactive. Red RADAR/MISSILE indicators are separate simulated active ship warnings. No mockup image is used as a background.*
+*Beta.4 screenshot using simulated telemetry: radar height 128 m, descent 4.2 m/s, gear up in amber, and the landing gear warning inactive. Red RADAR/MISSILE indicators are separate simulated active ship warnings. No mockup image is used as a background.*
 
-Validation: **39 JavaScript tests**, **49 Python tests**, and **five browser configurations** passed, covering English and Portuguese at 1920×1080 and 1366×768, a narrow screen, reduced motion, threshold transitions, missing readings, and manufacturer changes. See the [bilingual validation report and screenshots](docs/approach-validation.md) and [changelog](CHANGELOG.md#english). Radar readings, vertical-speed sign, gear transitions, and automatic module changes still require comparison during a real flight on the installed game build.
+Validation: **39 JavaScript tests**, **49 Python tests**, and **five browser configurations** passed, covering English and Portuguese at 1920×1080 and 1366×768, a narrow screen, reduced motion, threshold transitions, missing readings, and manufacturer changes. Both packaged executables also passed their simulated-gRPC self-tests; packaged dashboard hashes match the tested source, and ZIP integrity and 0/251 model counts were verified. See the [bilingual validation report and screenshots](docs/approach-validation.md) and [changelog](CHANGELOG.md#english). Radar readings, vertical-speed sign, gear transitions, and automatic module changes still require comparison during a real flight on the installed game build.
 
 ### Systems and flight assists
 
@@ -228,7 +228,7 @@ To report a problem, [open an issue](https://github.com/felipecmendonca88-wq/gal
 
 ### Updates
 
-The [changelog](CHANGELOG.md#english) tracks development changes separately from published packages. The [Approach preview](#automatic-approach-module--development-preview) is not included in the current beta.3 ZIPs.
+The [changelog](CHANGELOG.md#english) records the published beta.4 update. [Automatic Approach](#automatic-approach-module--beta4) is included in both current ZIP downloads.
 
 **Updates are manual in this release. There is no automatic updater yet.**
 
@@ -269,7 +269,7 @@ Documentation reviewed on **December 10, 2026**. These open questions are neithe
 | Item | Documented status |
 | --- | --- |
 | Game telemetry | No official authorization specific to GFD's telemetry integration was found. The [RSI fandom FAQ](https://support.robertsspaceindustries.com/hc/en-us/articles/115013196127-Fandom-FAQ-Videos-writing-and-more) says fan tools are not automatically authorized and may be subject to measures under the terms. |
-| Ship models | In **0.1.0-beta.3**, the EXE contains no ship models. Lite ships without these files; Complete distributes **251 GLBs outside the EXE**. Specific redistribution permission remains unconfirmed. Availability on FleetYards and packaging the files separately do not establish that permission. See the [RSI fan policy](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
+| Ship models | In **0.1.0-beta.4**, the EXE contains no ship models. Lite ships without these files; Complete distributes **251 GLBs outside the EXE**. Specific redistribution permission remains unconfirmed. Availability on FleetYards and packaging the files separately do not establish that permission. See the [RSI fan policy](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
 | Screenshots and visual identity | The screenshots show a fan interface with simulated data. The models and brands shown belong to their respective owners. The images do not indicate CIG/RSI endorsement. The community identification in the images still needs review against the [fan policy](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
 
 The existence of the API, attribution, and free distribution do not replace any required permission. Review the [Terms of Service](https://robertsspaceindustries.com/en/tos/) and the [EULA](https://robertsspaceindustries.com/en/eula). This page does not guarantee legal compliance or that no measures will be taken.
@@ -310,14 +310,14 @@ Foi pensado para ficar aberto no navegador de um segundo monitor, com os princip
 
 | Edição | Tamanho do ZIP | Modelos de naves | Download |
 | --- | --- | --- | --- |
-| **Leve** | **20,3 MB** | **Nenhum incluído.** Baixa no primeiro uso de cada nave e reutiliza o cache. | **[Baixar Leve](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.3/Galaxy-Flight-Deck-Leve-Windows.zip)** |
-| **Completa** | **728,6 MB** | **251 modelos** na pasta `Modelos`, ao lado do executável. Usa os arquivos locais primeiro; pode precisar de internet se faltar um modelo. | **[Baixar Completa](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.3/Galaxy-Flight-Deck-Completa-Windows.zip)** |
+| **Leve** | **20,3 MB** | **Nenhum incluído.** Baixa no primeiro uso de cada nave e reutiliza o cache. | **[Baixar Leve](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.4/Galaxy-Flight-Deck-Leve-Windows.zip)** |
+| **Completa** | **728,6 MB** | **251 modelos** na pasta `Modelos`, ao lado do executável. Usa os arquivos locais primeiro; pode precisar de internet se faltar um modelo. | **[Baixar Completa](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.4/Galaxy-Flight-Deck-Completa-Windows.zip)** |
 
 Escolha uma edição. As duas usam o mesmo programa, **sem modelos de naves dentro do EXE**. O avatar genérico do jogador, o catálogo, as fontes e a interface acompanham ambas. A Leve também exclui os 12 modelos que estavam incluídos na beta.1.
 
-**[Ver versões e mudanças](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[Checksums dos ZIPs](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.3/SHA256.txt)** · **[Lista dos 251 modelos e hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.3/MODELOS-Completa.json)**
+**[Ver versões e mudanças](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[Checksums dos ZIPs](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.4/SHA256.txt)** · **[Lista dos 251 modelos e hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.4/MODELOS-Completa.json)**
 
-Versão disponível: **0.1.0-beta.3**, uma versão de testes. O pacote é portátil e não exige instalar Python nem executar como administrador.
+Versão disponível: **0.1.0-beta.4**, uma versão de testes. O pacote é portátil e não exige instalar Python nem executar como administrador.
 
 ![GFD no modo nave: F7A Hornet Mk II, instrumentos, armas, contramedidas e assistências](docs/images/01-painel-anvil.jpg)
 
@@ -383,9 +383,9 @@ Quando a **altura de radar fica abaixo de 100 m** e o trem ainda não está comp
 
 A regra foi conferida com telemetria simulada. A leitura de radar ainda precisa ser comparada em voo na build instalada.
 
-### Módulo Aproximação automático — prévia em desenvolvimento
+### Módulo Aproximação automático — beta.4
 
-**Implementado em desenvolvimento; ainda não incluído nos downloads atuais da beta.3.** Aproximação é um módulo automático separado. O módulo Voo mantém seu layout e volta a aparecer quando a Aproximação termina.
+**Incluído nos dois ZIPs da beta.4: Leve e Completa.** Aproximação é um módulo automático separado. O módulo Voo mantém seu layout e volta a aparecer quando a Aproximação termina.
 
 - **Entrada:** jogador sentado em uma nave identificada, altura de radar válida **abaixo de 150 m** e velocidade vertical válida negativa (descida).
 - **Permanência:** nivelar, subir, perder somente a leitura de velocidade vertical ou ficar entre **150 e 180 m, inclusive**, mantém a Aproximação já ativa.
@@ -393,13 +393,13 @@ A regra foi conferida com telemetria simulada. A leitura de radar ainda precisa 
 
 A altura de radar passa a ser o maior número, ao lado da velocidade vertical, unidade, seta e direção recebida. Zero indica voo nivelado; um valor indisponível não indica subida nem descida. A faixa de largura inteira do trem mostra **RECOLHIDO**, **EM TRÂNSITO**, **BAIXADO** ou **SEM LEITURA**, conforme a telemetria. Trem conhecido não totalmente baixado fica em âmbar até a regra independente existente: vermelho **estritamente abaixo de 100 m**, nunca em 100 m exatos, com trem totalmente baixado ou estado desconhecido. O mesmo indicador do trem é reutilizado, sem criar um segundo alerta.
 
-O rumo fica compacto no topo. Velocidade e altitude principal ficam numa linha secundária; o modelo 3D menor mantém seus controles, com reservas, sistemas e assistências abaixo. Avisos ativos da nave continuam visíveis. Cores e tipografia do fabricante, tradução PT/EN, movimento reduzido e reorganização em telas estreitas foram preservados. O verde-oliva desta prévia pertence ao tema Anvil.
+O rumo fica compacto no topo. Velocidade e altitude principal ficam numa linha secundária; o modelo 3D menor mantém seus controles, com reservas, sistemas e assistências abaixo. Avisos ativos da nave continuam visíveis. Cores e tipografia do fabricante, tradução PT/EN, movimento reduzido e reorganização em telas estreitas foram preservados. O verde-oliva desta captura pertence ao tema Anvil.
 
 ![Aproximação em português em 1920×1080, com telemetria simulada](docs/images/05-aproximacao-pt-1920.png)
 
-*Prévia em desenvolvimento com telemetria simulada: radar a 128 m, descida a 4,2 m/s, trem recolhido em âmbar e alerta do trem desligado. Os indicadores vermelhos RADAR/MÍSSIL são avisos ativos independentes simulados. A imagem do mockup não é usada como fundo.*
+*Captura da beta.4 com telemetria simulada: radar a 128 m, descida a 4,2 m/s, trem recolhido em âmbar e alerta do trem desligado. Os indicadores vermelhos RADAR/MÍSSIL são avisos ativos independentes simulados. A imagem do mockup não é usada como fundo.*
 
-Validação: **39 testes JavaScript**, **49 testes Python** e **cinco configurações de navegador** passaram, cobrindo português e inglês em 1920×1080 e 1366×768, tela estreita, movimento reduzido, transições dos limites, ausência de leitura e troca de fabricante. Veja o [relatório bilíngue de validação e capturas](docs/approach-validation.md) e o [changelog](CHANGELOG.md#português-brasil). Ainda é necessário comparar em voo real, na build instalada, a altura de radar, o sinal da velocidade vertical, as transições do trem e a troca automática entre módulos.
+Validação: **39 testes JavaScript**, **49 testes Python** e **cinco configurações de navegador** passaram, cobrindo português e inglês em 1920×1080 e 1366×768, tela estreita, movimento reduzido, transições dos limites, ausência de leitura e troca de fabricante. Os executáveis das duas edições também passaram nos autotestes com gRPC simulado; os hashes do painel empacotado coincidem com as fontes testadas, e integridade dos ZIPs e contagens de 0/251 modelos foram verificadas. Veja o [relatório bilíngue de validação e capturas](docs/approach-validation.md) e o [changelog](CHANGELOG.md#português-brasil). Ainda é necessário comparar em voo real, na build instalada, a altura de radar, o sinal da velocidade vertical, as transições do trem e a troca automática entre módulos.
 
 ### Sistemas e assistências
 
@@ -526,7 +526,7 @@ Para relatar um problema, **[abra uma issue](https://github.com/felipecmendonca8
 
 ### Atualizações
 
-O [changelog](CHANGELOG.md#português-brasil) separa mudanças em desenvolvimento dos pacotes publicados. A [prévia de Aproximação](#módulo-aproximação-automático--prévia-em-desenvolvimento) ainda não está incluída nos ZIPs atuais da beta.3.
+O [changelog](CHANGELOG.md#português-brasil) registra a atualização publicada da beta.4. A [Aproximação automática](#módulo-aproximação-automático--beta4) está incluída nos dois ZIPs atuais.
 
 **A atualização é manual nesta versão. O atualizador automático ainda não está implementado.**
 
@@ -567,7 +567,7 @@ Conferência documental em **10 de dezembro de 2026**. As pendências abaixo nã
 | Item | Situação verificada |
 | --- | --- |
 | Telemetria do jogo | Não foi localizada autorização oficial específica para esta integração do GFD. A [FAQ de código de fãs da RSI](https://support.robertsspaceindustries.com/hc/en-us/articles/115013196127-Fandom-FAQ-Videos-writing-and-more) informa que ferramentas de fãs não são automaticamente autorizadas e podem estar sujeitas a medidas previstas nos termos. |
-| Modelos de naves | Na **0.1.0-beta.3**, o EXE não contém modelos de naves. A Leve não inclui esses arquivos; a Completa distribui **251 GLBs externos ao EXE**. A permissão específica para redistribuir os modelos no GFD permanece não confirmada. A disponibilidade no FleetYards e a separação em outra pasta não comprovam esse direito. Consulte a [política de fãs da RSI](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
+| Modelos de naves | Na **0.1.0-beta.4**, o EXE não contém modelos de naves. A Leve não inclui esses arquivos; a Completa distribui **251 GLBs externos ao EXE**. A permissão específica para redistribuir os modelos no GFD permanece não confirmada. A disponibilidade no FleetYards e a separação em outra pasta não comprovam esse direito. Consulte a [política de fãs da RSI](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
 | Imagens e identidade visual | As capturas mostram uma interface de fã com dados simulados. Modelos e marcas exibidos continuam pertencendo aos respectivos titulares; as imagens não demonstram endosso da CIG/RSI. A identificação comunitária nas próprias imagens ainda precisa ser revisada conforme a [política de fãs](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
 
 A existência técnica da API, os créditos e a distribuição gratuita não substituem uma permissão quando ela for exigida. O uso deve ser avaliado conforme os [Termos de Serviço](https://robertsspaceindustries.com/en/tos/) e a [EULA](https://robertsspaceindustries.com/en/eula). Esta página não promete ausência de sanções nem garantia jurídica.
