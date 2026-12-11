@@ -1,5 +1,279 @@
 # Galaxy Flight Deck
 
+[English](#english) · [Português (Brasil)](#português-brasil)
+
+## English
+
+**A project by Hiddan.**
+
+> **Unofficial fan project.** GFD is independently developed and is not affiliated with, sponsored by, or endorsed by Cloud Imperium or RSI. Star Citizen brands, ships, and other elements belong to their respective owners. Visit the [official Star Citizen website](https://robertsspaceindustries.com/).
+
+> **Before downloading:** This is an experimental release. Specific authorization for the telemetry integration and redistribution of the Complete edition's ship models has not been confirmed. See [Rights and permissions](#rights-and-permissions). These notices do not replace any required permissions.
+
+**Your Star Citizen instrument panel on a second screen.**
+
+**Galaxy Flight Deck (GFD)** is a local dashboard with an English and Brazilian Portuguese interface. In flight, it brings together instruments, system status, and a 3D view of your ship. On foot or in EVA, it automatically switches to the available player readings. It is designed for a browser on a second monitor, with key readings up front and a look that follows the ship manufacturer.
+
+### Windows downloads
+
+| Edition | ZIP size | Ship models | Download |
+| --- | --- | --- | --- |
+| **Lite (Leve)** | **20.3 MB** | **None included.** The model downloads the first time its ship is identified and is then cached. | **[Download Lite](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.3/Galaxy-Flight-Deck-Leve-Windows.zip)** |
+| **Complete (Completa)** | **728.6 MB** | **251 models** in the `Modelos` folder next to the executable. Uses local files first; an internet connection may be needed for a missing model. | **[Download Complete](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.3/Galaxy-Flight-Deck-Completa-Windows.zip)** |
+
+Both editions use the same program, with **no ship models embedded in the EXE**. Both include the generic player avatar, catalog, fonts, and interface. Lite also excludes the 12 models included in beta.1.
+
+**[Release history](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[ZIP checksums](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.3/SHA256.txt)** · **[List of 251 models and hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.3/MODELOS-Completa.json)**
+
+Current version: **0.1.0-beta.3**, a test release. The package is portable and does not require Python or administrator privileges.
+
+![GFD in ship mode: F7A Hornet Mk II, instruments, weapons, countermeasures, and flight assists](docs/images/01-painel-anvil.jpg)
+
+*Ship mode with the Anvil theme. All four screenshots in this README show simulated data, as marked in the images. Appearance may vary with the version and fonts available on the computer.*
+
+### Getting started
+
+#### Requirements
+
+- A 64-bit Windows PC with Star Citizen installed.
+- A game build that exposes the local telemetry API.
+- A WebGL-capable browser for 3D models.
+- A second monitor is recommended.
+- An internet connection to download the program. Lite also downloads uncached ship models on first use. Complete includes all 251 catalog models and only needs a connection for a model if the local file is missing and there is no cached copy.
+
+#### First run
+
+1. Choose **Lite** or **Complete** under [Windows downloads](#windows-downloads) and extract the entire ZIP. For Complete, keep the **Modelos** folder next to **Galaxy Flight Deck.exe**.
+2. Open **Galaxy Flight Deck.exe**.
+3. On first setup, the launcher enables telemetry for your Windows user.
+4. **Fully close Star Citizen and the RSI Launcher**, including the launcher icon in the system tray. Open the launcher again and enter the game to apply the setting.
+5. The dashboard opens in your browser. Move it to your second monitor and press **F11** for full screen if desired.
+6. Keep the GFD launcher window open while using the panel. Its exit button stops the server it started.
+
+If the browser does not open automatically, visit **<http://127.0.0.1:8420/>** on the same computer.
+
+The first-run setup persists the `GRPC_CLIENT_SERVER_ENABLED=true` environment variable for your Windows user only. You do not need to repeat this each time you open the dashboard.
+
+### Dashboard language
+
+The launcher and dashboard follow the **Windows display language**: English when Windows is set to English, Brazilian Portuguese otherwise. In Settings (⚙), choose **Automatic (Windows)**, **Português**, or **English**. The dashboard remembers your manual choice in that browser.
+
+### How GFD follows you
+
+| In-game situation | Dashboard behavior |
+| --- | --- |
+| Seated in an identified ship | Shows instruments, systems, the 3D ship model, and the manufacturer's theme. |
+| On foot | Shows available personal readings and a standing placeholder avatar. |
+| In EVA | Keeps the personal dashboard and uses the illustrative EVA pose. |
+| Health explicitly reads zero | Shows the zero-health state with the avatar lying down. It does not distinguish incapacitation from permanent death. |
+| Disconnected or insufficient data | Shows a waiting screen and does not present demo data as real readings. |
+
+Modes switch automatically. When you leave the seat or change ships, GFD clears previous readings as appropriate so data from different ships does not get mixed.
+
+### Flight instruments
+
+Ship mode highlights **speed** and **altitude**. Depending on game data, it also shows:
+
+- **Radar altitude** in a separate card from primary altitude.
+- **Heading**, with a compass and cardinal direction.
+- **Vertical speed**, including whether you are climbing or descending.
+- **G-force**.
+- **Speed history** for the last 60 seconds.
+- **Hydrogen and boost reserves**.
+- **Quantum fuel**, when the game reports it.
+- Available flight states such as Coupled mode and landing gear.
+
+Hydrogen and boost show **—** until the first reading. If the game stops reporting them while you remain in the same ship, the dashboard may keep the previous value marked as the last reading. Leaving the seat or changing ships clears it.
+
+**QDRV** reports the quantum drive state. It does not by itself confirm quantum travel or a jump-point transit.
+
+The **landing gear indicator flashes red** when **radar altitude is below 100 m** and the gear is not fully down. The warning stops when the gear is fully down or radar altitude is no longer below the threshold. It does not trigger at exactly 100 m, without valid radar altitude, or when the gear state is unknown. Primary altitude is not used as a substitute.
+
+This rule was checked using simulated telemetry. The radar altitude reading still needs an in-flight comparison on the installed build.
+
+### Systems and flight assists
+
+#### Ship systems
+
+GFD displays the reported states of engines, weapons, shields, cooling, radar, life support, and the quantum drive. A system may show as on, off, or without a reading, depending on what the game sends.
+
+This release does not assign power pips or let you switch these systems on or off from the dashboard.
+
+#### Flight assists
+
+The dashboard shows Coupled, G-safe, ESP, Cruise, the speed limiter, proximity and landing assists, gravity compensation, stability, wind compensation, Core, and command mode.
+
+| State | Meaning |
+| --- | --- |
+| **Active** | The game reports the assist as active. |
+| **Standby** | The assist is enabled but not reported as active. |
+| **Disabled** | The reported signals indicate the assist is disabled and inactive. |
+| **No reading** | There is not enough information to determine its state. |
+
+These signals can remain active with the engines off. They do not establish that a force is being applied to the ship at that moment.
+
+### Weapons, countermeasures, and alerts
+
+#### Identified weapons
+
+Above the 3D model, the dashboard groups identified weapons by name and count. Each weapon has its own power indicator: **ON**, **OFF**, or unknown, depending on the reading.
+
+A weapon that temporarily disappears from telemetry is not treated as destroyed. The dashboard may retain its identity and mark its current state as unknown. The API does not provide ammunition, individual condition, or mount position for this view.
+
+#### Countermeasures
+
+Remaining **decoy** and **noise** counts appear next to the 3D model when the game reports them. The dashboard does not infer a percentage or maximum capacity.
+
+#### Radar, missile, and impact alerts
+
+Radar and missile indicators in the 3D area follow alerts from the game. The missile indicator can be steady or blink depending on the reported state. These indicators do not reveal the attacker's identity or distance.
+
+When the API reports a new **HIT** transition, the model can briefly flash red. It signals the reported event and does not measure damage or identify which part was hit. Hits not reported through this indicator do not trigger the effect.
+
+### 3D ship model
+
+GFD identifies your ship from the internal class reported by the game, regardless of the name you gave it. The catalog includes **251 GLB models** from FleetYards / CIG.
+
+- Drag to rotate the model, or use the scroll wheel to zoom.
+- Switch among perspective, top, and aft views. Top is the default.
+- Enable automatic rotation if desired.
+
+**Lite:** No ship model files are included. When a ship is first identified and its model is not already cached, GFD downloads the model and keeps it in the cache.
+
+**Complete:** The **251 catalog models** are included in the `Modelos` folder next to the executable. GFD uses those local files first. If a file is missing and there is no cached copy, it can download the model into the cache.
+
+Both editions reuse the existing cache. Lite does not remove already downloaded models. Ship models are stored outside the executable in both editions; the illustrative human avatar is still included.
+
+The model is a visual reference. It does not track the ship's actual orientation or show damage by part. A catalog entry does not mean the model was validated on every game build. If a model cannot be loaded, the dashboard reports the problem and lets you retry.
+
+### Manufacturer themes
+
+The identified ship sets the dashboard's colors, visual accents, and font profiles. There are themes for **RSI, ARGO, Gatac, Anvil, Aegis, Drake, Crusader, Origin, MISC, Mirai, Banu, Esperia, Tumbril, Consolidated Outland, and Aopoa**. The Prowler and Prowler Utility have their own red variant. Unknown ship classes use a neutral theme.
+
+The palettes are GFD's own visual interpretations and remain provisional until checked against cockpit screenshots from a known build. Fonts fall back to local alternatives if the preferred family is not installed. Themes preserve the meaning of warnings and alerts.
+
+#### RSI / Galaxy
+
+![GFD with the blue RSI theme and a 3D Galaxy model](docs/images/02-tema-rsi.jpg)
+
+#### Gatac / Syulen
+
+![GFD with the purple Gatac theme and a 3D Syulen model](docs/images/03-tema-gatac.jpg)
+
+### Player mode: on foot and in EVA
+
+Outside the ship seat, GFD shows available personal readings:
+
+- **Health and oxygen**.
+- **Heart rate and body temperature**.
+- **Nutrition and hydration**.
+- **UEC balance**, when reported.
+- **Outside temperature and gravity**.
+- **Whether the atmosphere is breathable**, when known.
+- **Pressure and radiation**, when reported, shown to two decimal places with a note that the units have yet to be validated.
+
+![GFD in player mode, showing vital signs, a 3D human avatar, and environmental data](docs/images/04-modo-jogador.jpg)
+
+The generic 3D human avatar illustrates the on-foot, EVA, and zero-health states. It does not reproduce your character's appearance, armor, limb injuries, or actual body position. Drag the avatar to rotate it or double-click to reset the view.
+
+When two valid readings show a **drop in health**, the avatar flashes red twice over one second and returns to its normal color. The initial reading, healing, repeated packets, and reconnecting after a loss of signal do not trigger the effect. With reduced motion enabled, the avatar stays red for that second without flashing.
+
+Without an atmosphere reading, the dashboard does not assume conditions are breathable. The intoxication indicator is not available because the verified installation did not report that reading.
+
+### Connection and compatibility
+
+GFD reads the **local Star Citizen telemetry API** and updates the dashboard automatically. It reconnects to the game when needed.
+
+| Component | Address or folder |
+| --- | --- |
+| Browser dashboard | `http://127.0.0.1:8420/` |
+| Game telemetry | `127.0.0.1:2942` |
+| Downloaded model cache | `%LOCALAPPDATA%\Galaxy Flight Deck\models` |
+| Complete edition models | `Modelos` next to `Galaxy Flight Deck.exe` |
+
+The installation used for verification was **LIVE, build 4.10.201.48085**. Updates to the game may change individual fields or disable telemetry. This check does not establish compatibility with all builds.
+
+Missing fields do not automatically mean zero, off, or safe. Depending on the section, GFD hides the value, shows that there is no reading, or labels the last known value. Old data expires according to the reading type and the player's context.
+
+### Troubleshooting
+
+| Problem | What to check |
+| --- | --- |
+| Dashboard is waiting for a connection | Make sure the game is running and both Star Citizen and the RSI Launcher were fully restarted after first setup. The game build must expose the API. |
+| Dashboard did not open | Visit `http://127.0.0.1:8420/` on the same PC and keep the GFD launcher open. |
+| Ship mode does not appear | Sit in the ship and wait for telemetry to identify the seat and vehicle. |
+| An instrument is missing or has no reading | The game may not be sending that field. It does not confirm a fault or a zero value. |
+| The 3D model did not load | In Lite, check your internet connection for the first download. In Complete, check that `Modelos` was extracted next to the EXE. Check model availability and browser WebGL support. Use the model reload button if shown. |
+| An update still looks like the old dashboard | Close the previous GFD instance before opening the new EXE. An already running instance is reused. |
+
+To report a problem, [open an issue](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/issues) with the GFD version, Star Citizen build, ship, expected behavior, and a screenshot if possible. Remove personal information before attaching files.
+
+### Updates
+
+**Updates are manual in this release. There is no automatic updater yet.**
+
+Check the [release history](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases), close the old GFD instance, and download the new ZIP for your edition. Extract the entire archive before opening the executable. In Complete, keep `Modelos` next to the program. The downloaded model cache is separate and can be reused by both editions.
+
+**SHA256.txt** lets you check the integrity of the downloaded ZIP. It does not replace a publisher's digital signature; the current executable is unsigned.
+
+### Local operation and privacy
+
+The dashboard server listens on `127.0.0.1` on the same computer only. This version does not provide network access from another computer or phone.
+
+GFD does not capture your screen, read process memory, or inject code into the game. It enables telemetry using a Windows environment setting without changing game files. The dashboard has no game macros.
+
+GFD does not send telemetry packets or logs to FleetYards. When downloading a new model, that service receives the model request and the usual HTTP connection metadata. Models already included or cached can be reused without another download.
+
+### Uninstalling
+
+Close GFD and delete the extracted folder. Optionally remove the cache at `%LOCALAPPDATA%\Galaxy Flight Deck\models`.
+
+To remove the saved telemetry setting, run in PowerShell:
+
+```powershell
+[Environment]::SetEnvironmentVariable('GRPC_CLIENT_SERVER_ENABLED', $null, 'User')
+```
+
+Then fully close and reopen the game and the RSI Launcher to apply the change.
+
+### Project and credits
+
+**Galaxy Flight Deck was created by Hiddan.**
+
+This credit covers the creation and organization of the GFD dashboard. Ship models, brands, data, and third-party components remain subject to their respective owners, credits, and terms.
+
+### Rights and permissions
+
+Documentation reviewed on **December 10, 2026**. These open questions are neither a finding of infringement nor a certification of compliance.
+
+| Item | Documented status |
+| --- | --- |
+| Game telemetry | No official authorization specific to GFD's telemetry integration was found. The [RSI fandom FAQ](https://support.robertsspaceindustries.com/hc/en-us/articles/115013196127-Fandom-FAQ-Videos-writing-and-more) says fan tools are not automatically authorized and may be subject to measures under the terms. |
+| Ship models | In **0.1.0-beta.3**, the EXE contains no ship models. Lite ships without these files; Complete distributes **251 GLBs outside the EXE**. Specific redistribution permission remains unconfirmed. Availability on FleetYards and packaging the files separately do not establish that permission. See the [RSI fan policy](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
+| Screenshots and visual identity | The screenshots show a fan interface with simulated data. The models and brands shown belong to their respective owners. The images do not indicate CIG/RSI endorsement. The community identification in the images still needs review against the [fan policy](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
+
+The existence of the API, attribution, and free distribution do not replace any required permission. Review the [Terms of Service](https://robertsspaceindustries.com/en/tos/) and the [EULA](https://robertsspaceindustries.com/en/eula). This page does not guarantee legal compliance or that no measures will be taken.
+
+### Third-party components
+
+| Component or reference | Credit, license, and available materials |
+| --- | --- |
+| Ship models and catalog | [FleetYards](https://fleetyards.net/) / CIG and the respective owners. Redistribution permission has not been confirmed. |
+| 3D rendering | Three.js and its authors, MIT license. See `Terceiros/vendor/THREE-LICENSE.txt` in the ZIP. |
+| Model decoding | Draco and its authors, Apache-2.0. See `Terceiros/vendor/draco/LICENSE`. |
+| Telemetry schema | [SC Telemetry Deck by Sokren](https://github.com/Sokren/sc-telemetry-deck), upstream under MPL-2.0. The bundled `sc_extrait.desc` was checked against the referenced upstream revision. See the [readable schema](https://github.com/Sokren/sc-telemetry-deck/blob/2e307429786a830a991cdae64a26bfde86806012/schema/sc_extrait.proto), [descriptor](https://github.com/Sokren/sc-telemetry-deck/blob/2e307429786a830a991cdae64a26bfde86806012/schema/sc_extrait.desc), and [license at that revision](https://github.com/Sokren/sc-telemetry-deck/blob/2e307429786a830a991cdae64a26bfde86806012/LICENSE). Copies of the descriptor and license are in `Terceiros/vendor`. |
+| Human avatar | CC0 data from the MakeHuman Community; see `Licencas/MAKEHUMAN-CC0.txt`. |
+| Class references | [SCunpacked](https://github.com/StarCitizenWiki/scunpacked-data). |
+| Executable runtime and libraries | Notices and licenses for Python, Tcl/Tk, grpcio, protobuf, and other components are in `Licencas` in the ZIP. |
+
+The MPL-2.0 preserves rights over its covered parts, including access to the corresponding source. It does not automatically make all of GFD's own code open source. See the [MPL-2.0 license](https://www.mozilla.org/en-US/MPL/2.0/) and [FAQ](https://www.mozilla.org/en-US/MPL/2.0/FAQ/). A third-party software license does not itself grant rights over CIG content.
+
+This repository publishes downloads, screenshots, instructions, and release history. **GFD's own source code is not included in this repository or the current download.** Third-party source code is governed by its respective licenses.
+
+---
+
+## Português (Brasil)
+
 **Projeto de Hiddan.**
 
 > **Projeto de fã não oficial.** O GFD é desenvolvido de forma independente, sem afiliação, patrocínio ou aprovação da Cloud Imperium ou da RSI. Marcas, naves e outros elementos de Star Citizen pertencem aos respectivos titulares. Conheça o [site oficial do Star Citizen](https://robertsspaceindustries.com/).
@@ -12,12 +286,12 @@ O **Galaxy Flight Deck (GFD)** é um painel local, com interface em português e
 
 Foi pensado para ficar aberto no navegador de um segundo monitor, com os principais números em destaque e uma identidade visual que acompanha o fabricante da nave.
 
-## Downloads para Windows
+### Downloads para Windows
 
 | Edição | Tamanho do ZIP | Modelos de naves | Download |
 | --- | --- | --- | --- |
 | **Leve** | **20,3 MB** | **Nenhum incluído.** Baixa no primeiro uso de cada nave e reutiliza o cache. | **[Baixar Leve](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.3/Galaxy-Flight-Deck-Leve-Windows.zip)** |
-| **Completa** | **728,6 MB** | **251 modelos** na pasta `Modelos`, ao lado do executável. | **[Baixar Completa](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.3/Galaxy-Flight-Deck-Completa-Windows.zip)** |
+| **Completa** | **728,6 MB** | **251 modelos** na pasta `Modelos`, ao lado do executável. Usa os arquivos locais primeiro; pode precisar de internet se faltar um modelo. | **[Baixar Completa](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.3/Galaxy-Flight-Deck-Completa-Windows.zip)** |
 
 Escolha uma edição. As duas usam o mesmo programa, **sem modelos de naves dentro do EXE**. O avatar genérico do jogador, o catálogo, as fontes e a interface acompanham ambas. A Leve também exclui os 12 modelos que estavam incluídos na beta.1.
 
@@ -29,17 +303,17 @@ Versão disponível: **0.1.0-beta.3**, uma versão de testes. O pacote é portá
 
 *Modo nave com tema Anvil. As quatro imagens deste README são capturas de demonstração com dados simulados, identificados nas próprias imagens. A apresentação pode variar conforme a versão e as fontes disponíveis no computador.*
 
-## Como começar
+### Como começar
 
-### O que você precisa
+#### O que você precisa
 
 - Um PC com Windows 64 bits e Star Citizen instalado.
 - Uma versão do jogo que disponibilize a API local de telemetria.
 - Um navegador com WebGL disponível para os modelos 3D.
 - Um segundo monitor é recomendado para acompanhar o painel enquanto joga.
-- Internet para baixar o programa. Na edição Leve, o primeiro uso de cada modelo de nave exige download; depois, ele é reutilizado do cache. Na Completa, os 251 modelos do catálogo acompanham o pacote.
+- Internet para baixar o programa. Na edição Leve, o primeiro uso de cada modelo de nave exige download; depois, ele é reutilizado do cache. A Completa já inclui os 251 modelos do catálogo e só precisa de internet para obter um modelo se ele faltar na pasta `Modelos` e não estiver no cache.
 
-### Primeira execução
+#### Primeira execução
 
 1. Escolha **Leve** ou **Completa** na seção [Downloads para Windows](#downloads-para-windows) e extraia a pasta inteira. Na Completa, mantenha a pasta **Modelos** ao lado de **Galaxy Flight Deck.exe**.
 2. Abra **Galaxy Flight Deck.exe**.
@@ -52,11 +326,11 @@ Se o navegador não abrir automaticamente, acesse **<http://127.0.0.1:8420/>** n
 
 A configuração inicial corresponde à variável de ambiente `GRPC_CLIENT_SERVER_ENABLED=true`, persistida somente para o usuário do Windows. Depois de aplicada, não é necessário refazer esse passo a cada abertura do painel.
 
-## Idioma do painel
+### Idioma do painel
 
 O lançador e o painel acompanham o **idioma de exibição do Windows**: inglês quando o Windows está em inglês, português nos demais casos. Nas configurações (⚙), escolha **Automático (Windows)**, **Português** ou **English**. A escolha manual do painel fica salva neste navegador.
 
-## Como o GFD acompanha você
+### Como o GFD acompanha você
 
 | Situação no jogo | Comportamento do painel |
 | --- | --- |
@@ -68,7 +342,7 @@ O lançador e o painel acompanham o **idioma de exibição do Windows**: inglês
 
 A seleção dos modos é automática. Ao sair do assento ou trocar de nave, o GFD descarta as leituras anteriores conforme o contexto para evitar misturar veículos.
 
-## Instrumentos de voo
+### Instrumentos de voo
 
 O modo nave dá destaque à **velocidade** e à **altitude**. Também apresenta, quando recebidos:
 
@@ -89,15 +363,15 @@ Quando a **altura de radar fica abaixo de 100 m** e o trem ainda não está comp
 
 A regra foi conferida com telemetria simulada. A leitura de radar ainda precisa ser comparada em voo na build instalada.
 
-## Sistemas e assistências
+### Sistemas e assistências
 
-### Sistemas da nave
+#### Sistemas da nave
 
 O GFD apresenta os estados dos **motores, armas, escudos, refrigeração, radar, suporte de vida e drive quantum**. Cada sistema pode aparecer como ligado, desligado ou sem leitura, conforme a informação disponível.
 
 Esta seção acompanha os estados informados pelo jogo. A versão atual não oferece alocação de pips de energia nem comandos para ligar ou desligar esses sistemas pelo painel.
 
-### Assistências de voo
+#### Assistências de voo
 
 O painel acompanha Coupled, G-safe, ESP, Cruise, limitador de velocidade, assistências de proximidade e pouso, compensação de gravidade, estabilidade, compensação de vento, Core e modo de comando.
 
@@ -110,25 +384,25 @@ O painel acompanha Coupled, G-safe, ESP, Cruise, limitador de velocidade, assist
 
 Esses sinais podem continuar ativos com os motores desligados. Eles não comprovam que uma força esteja sendo aplicada à nave naquele instante.
 
-## Armas, contramedidas e alertas
+### Armas, contramedidas e alertas
 
-### Armas identificadas
+#### Armas identificadas
 
 Acima do modelo 3D, o painel agrupa as armas identificadas pelo nome e pela quantidade. Cada arma tem seu próprio indicador de alimentação, com estado **ON**, **OFF** ou desconhecido conforme a leitura.
 
 Uma arma que deixe de aparecer temporariamente nos pacotes não é considerada destruída. A lista pode manter a identificação e indicar que seu estado atual é desconhecido. A API utilizada não fornece munição, integridade individual nem posição de montagem para essa visualização.
 
-### Contramedidas
+#### Contramedidas
 
 As quantidades restantes de **decoys** e **noise** aparecem ao lado do modelo 3D quando recebidas. São contagens, sem uma porcentagem ou capacidade máxima presumida.
 
-### Radar, míssil e impacto
+#### Radar, míssil e impacto
 
 Os indicadores de **radar** e **míssil** aparecem na área 3D e acendem conforme os avisos transmitidos pelo jogo. O alerta de míssil pode ficar fixo ou piscar, de acordo com o estado recebido. Eles não informam identidade ou distância do atacante.
 
 Quando a API transmite uma nova transição do indicador **HIT**, o modelo pode apresentar um breve flash vermelho. Esse efeito sinaliza o evento recebido: não mede o dano nem identifica uma peça atingida. Um impacto que o jogo não transmitir por esse indicador não produzirá o efeito.
 
-## Modelo 3D da nave
+### Modelo 3D da nave
 
 O GFD identifica a nave pela classe interna informada pelo jogo, independentemente do nome personalizado que você deu a ela. O catálogo inclui **251 modelos GLB** provenientes do FleetYards / CIG.
 
@@ -142,13 +416,13 @@ Você pode:
 A vista superior é o padrão.
 
 - **Leve:** não inclui nenhum arquivo de modelo de nave. Baixa o modelo quando a nave é identificada pela primeira vez e o guarda no cache.
-- **Completa:** inclui os **251 modelos deste catálogo** na pasta `Modelos`, ao lado do executável. Esses arquivos são carregados localmente, sem download durante o uso.
-- As duas edições reutilizam o cache existente. A Leve não apaga modelos já baixados. Na Completa, a pasta `Modelos` do pacote tem prioridade; se algum arquivo estiver ausente, o programa pode baixá-lo para o cache.
+- **Completa:** inclui os **251 modelos deste catálogo** na pasta `Modelos`, ao lado do executável. O GFD usa esses arquivos locais primeiro. Se algum modelo estiver ausente e não houver cópia no cache, o programa pode baixá-lo para o cache.
+- As duas edições reutilizam o cache existente. A Leve não apaga modelos já baixados.
 - Os modelos de naves ficam fora do executável nas duas edições. O avatar humano ilustrativo continua incluído.
 
 O modelo é uma referência visual: não acompanha a atitude real da nave e não representa dano por peça. A existência de um modelo no catálogo não significa que ele tenha sido validado em todas as versões do jogo. Quando o arquivo não está disponível, o painel informa o problema e permite tentar carregá-lo novamente.
 
-## Temas por fabricante
+### Temas por fabricante
 
 A identificação da nave também seleciona automaticamente as cores, os detalhes visuais e os perfis de fontes do painel.
 
@@ -156,15 +430,15 @@ Há temas para **RSI, ARGO, Gatac, Anvil, Aegis, Drake, Crusader, Origin, MISC, 
 
 As paletas são interpretações visuais do GFD e permanecem provisórias até validação com capturas de cockpit e identificação da build. As fontes usam alternativas locais quando a família preferida não está instalada. Os temas preservam o significado dos avisos e alertas.
 
-### RSI / Galaxy
+#### RSI / Galaxy
 
 ![GFD com o tema azul da RSI e modelo 3D da Galaxy](docs/images/02-tema-rsi.jpg)
 
-### Gatac / Syulen
+#### Gatac / Syulen
 
 ![GFD com o tema roxo da Gatac e modelo 3D da Syulen](docs/images/03-tema-gatac.jpg)
 
-## Modo jogador: a pé e em EVA
+### Modo jogador: a pé e em EVA
 
 Fora do assento da nave, o GFD apresenta as informações pessoais disponíveis:
 
@@ -184,7 +458,7 @@ Ao receber uma **diminuição de saúde**, o avatar pessoal pisca vermelho duas 
 
 Sem leitura da atmosfera, o painel não presume que o ambiente é respirável. O indicador de intoxicação não está disponível nesta interface, pois a leitura correspondente não foi transmitida na instalação verificada.
 
-## Conexão e compatibilidade
+### Conexão e compatibilidade
 
 O GFD consulta a **API local de telemetria do Star Citizen** e atualiza a interface automaticamente. A conexão com o jogo é refeita quando necessário.
 
@@ -199,7 +473,7 @@ A instalação utilizada na verificação foi a **LIVE, build 4.10.201.48085**. 
 
 Campos ausentes não significam automaticamente zero, desligado ou ambiente seguro. Dependendo da seção, o GFD oculta a leitura, mostra **SEM LEITURA** ou identifica o último valor conhecido. Dados antigos expiram conforme o tipo de informação e o contexto do jogador.
 
-## Problemas comuns
+### Problemas comuns
 
 | Problema | O que verificar |
 | --- | --- |
@@ -212,7 +486,7 @@ Campos ausentes não significam automaticamente zero, desligado ou ambiente segu
 
 Para relatar um problema, **[abra uma issue](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/issues)** com a versão do GFD, a build do Star Citizen, a nave, o comportamento esperado e uma captura de tela, se possível. Remova informações pessoais antes de anexar arquivos.
 
-## Atualizações
+### Atualizações
 
 **A atualização é manual nesta versão. O atualizador automático ainda não está implementado.**
 
@@ -220,7 +494,7 @@ Consulte o **[histórico de versões](https://github.com/felipecmendonca88-wq/ga
 
 O arquivo **SHA256.txt**, disponível junto ao download, permite conferir a integridade do ZIP. Ele não substitui uma assinatura digital de editor; o executável atual não possui essa assinatura.
 
-## Funcionamento local e privacidade
+### Funcionamento local e privacidade
 
 O servidor do painel atende somente no próprio computador, em `127.0.0.1`. A versão atual foi preparada para uso local, sem acesso pela rede a partir de outro PC ou celular.
 
@@ -228,7 +502,7 @@ O GFD não captura a tela, não lê memória do processo e não injeta código n
 
 Pacotes de telemetria e logs não são enviados ao FleetYards. Ao baixar um modelo novo, o serviço recebe a solicitação daquele modelo e os metadados normais de uma conexão HTTP. Modelos já incluídos ou em cache podem ser reutilizados sem novo download.
 
-## Como remover
+### Como remover
 
 Feche o GFD e apague a pasta extraída. Se desejar, remova também o cache em `%LOCALAPPDATA%\Galaxy Flight Deck\models`.
 
@@ -240,13 +514,13 @@ Para desabilitar a configuração persistida de telemetria, execute no PowerShel
 
 Depois, feche completamente o jogo e o RSI Launcher e abra novamente para aplicar a remoção.
 
-## Projeto e créditos
+### Projeto e créditos
 
 **Autoria e criação do Galaxy Flight Deck: Hiddan.**
 
 O crédito identifica a criação e a organização do painel GFD. Os modelos de naves, marcas, dados e componentes de terceiros conservam seus próprios titulares, créditos e condições de uso.
 
-## Direitos e permissões
+### Direitos e permissões
 
 Conferência documental em **10 de dezembro de 2026**. As pendências abaixo não constituem uma declaração de infração nem uma certificação de conformidade.
 
@@ -258,7 +532,7 @@ Conferência documental em **10 de dezembro de 2026**. As pendências abaixo nã
 
 A existência técnica da API, os créditos e a distribuição gratuita não substituem uma permissão quando ela for exigida. O uso deve ser avaliado conforme os [Termos de Serviço](https://robertsspaceindustries.com/en/tos/) e a [EULA](https://robertsspaceindustries.com/en/eula). Esta página não promete ausência de sanções nem garantia jurídica.
 
-## Componentes de terceiros
+### Componentes de terceiros
 
 | Componente ou referência | Crédito, licença e material disponível |
 | --- | --- |
