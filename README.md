@@ -1,6 +1,6 @@
 # Galaxy Flight Deck
 
-[English](#english) · [Português (Brasil)](#português-brasil)
+[English](#english) · [Português (Brasil)](#português-brasil) · [Changelog / Histórico de mudanças](CHANGELOG.md)
 
 ## English
 
@@ -29,7 +29,7 @@ Current version: **0.1.0-beta.3**, a test release. The package is portable and d
 
 ![GFD in ship mode: F7A Hornet Mk II, instruments, weapons, countermeasures, and flight assists](docs/images/01-painel-anvil.jpg)
 
-*Ship mode with the Anvil theme. All four screenshots in this README show simulated data, as marked in the images. Appearance may vary with the version and fonts available on the computer.*
+*Ship mode with the Anvil theme. All screenshots in this README show simulated data, as marked in the images. Appearance may vary with the version and fonts available on the computer.*
 
 ### Getting started
 
@@ -90,6 +90,24 @@ Hydrogen and boost show **—** until the first reading. If the game stops repor
 The **landing gear indicator flashes red** when **radar altitude is below 100 m** and the gear is not fully down. The warning stops when the gear is fully down or radar altitude is no longer below the threshold. It does not trigger at exactly 100 m, without valid radar altitude, or when the gear state is unknown. Primary altitude is not used as a substitute.
 
 This rule was checked using simulated telemetry. The radar altitude reading still needs an in-flight comparison on the installed build.
+
+### Automatic Approach module — development preview
+
+**Implemented in development; not included in the current beta.3 downloads.** Approach is a separate automatic module. The existing Flight module keeps its layout and resumes when Approach ends.
+
+- **Enter:** seated in an identified ship, with valid radar height **below 150 m** and a valid negative vertical speed (descending).
+- **Stay:** leveling off, climbing, losing only the vertical-speed reading, or moving between **150 and 180 m inclusive** keeps an already active Approach module open.
+- **Leave:** radar height **above 180 m**, unavailable or expired radar height, a ship change, leaving the seat, or disconnection. Primary altitude never substitutes for radar height, and previous-ship readings are not reused.
+
+Radar height becomes the largest number, next to vertical speed, its unit, arrow, and reported direction. Zero shows level flight; an unavailable value shows no climb or descent. A full-width landing gear strip shows **UP**, **IN TRANSIT**, **DOWN**, or **NO DATA**, based on telemetry. Known gear that is not fully down is amber until the existing independent warning rule applies: red **strictly below 100 m**, never at exactly 100 m, with fully lowered gear, or with unknown gear state. The same gear indicator is reused; no second alert is added.
+
+Heading stays compact at the top. Speed and primary altitude move to a secondary row; the smaller 3D model retains its controls, with reserves, systems, and assists below. Active ship warnings remain visible. Manufacturer colors and typography, English/Portuguese localization, reduced-motion preferences, and narrow-screen reflow are preserved. The olive color in this preview belongs to the Anvil theme.
+
+![Approach in English at 1920×1080, with simulated telemetry](docs/images/06-approach-en-1920.png)
+
+*Development preview using simulated telemetry: radar height 128 m, descent 4.2 m/s, gear up in amber, and the landing gear warning inactive. Red RADAR/MISSILE indicators are separate simulated active ship warnings. No mockup image is used as a background.*
+
+Validation: **39 JavaScript tests**, **49 Python tests**, and **five browser configurations** passed, covering English and Portuguese at 1920×1080 and 1366×768, a narrow screen, reduced motion, threshold transitions, missing readings, and manufacturer changes. See the [bilingual validation report and screenshots](docs/approach-validation.md) and [changelog](CHANGELOG.md#english). Radar readings, vertical-speed sign, gear transitions, and automatic module changes still require comparison during a real flight on the installed game build.
 
 ### Systems and flight assists
 
@@ -210,6 +228,8 @@ To report a problem, [open an issue](https://github.com/felipecmendonca88-wq/gal
 
 ### Updates
 
+The [changelog](CHANGELOG.md#english) tracks development changes separately from published packages. The [Approach preview](#automatic-approach-module--development-preview) is not included in the current beta.3 ZIPs.
+
 **Updates are manual in this release. There is no automatic updater yet.**
 
 Check the [release history](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases), close the old GFD instance, and download the new ZIP for your edition. Extract the entire archive before opening the executable. In Complete, keep `Modelos` next to the program. The downloaded model cache is separate and can be reused by both editions.
@@ -301,7 +321,7 @@ Versão disponível: **0.1.0-beta.3**, uma versão de testes. O pacote é portá
 
 ![GFD no modo nave: F7A Hornet Mk II, instrumentos, armas, contramedidas e assistências](docs/images/01-painel-anvil.jpg)
 
-*Modo nave com tema Anvil. As quatro imagens deste README são capturas de demonstração com dados simulados, identificados nas próprias imagens. A apresentação pode variar conforme a versão e as fontes disponíveis no computador.*
+*Modo nave com tema Anvil. As imagens deste README são capturas de demonstração com dados simulados, identificados nas próprias imagens. A apresentação pode variar conforme a versão e as fontes disponíveis no computador.*
 
 ### Como começar
 
@@ -362,6 +382,24 @@ O indicador **QDRV** informa o estado recebido do drive quantum. Ele não confir
 Quando a **altura de radar fica abaixo de 100 m** e o trem ainda não está completamente baixado, o indicador do **trem de pouso pisca vermelho**. O aviso cessa quando o trem está totalmente baixado ou a leitura sai dessa faixa. Em 100 m ele não dispara. Sem altura válida ou estado conhecido do trem, não há aviso; a altitude principal não substitui essa leitura.
 
 A regra foi conferida com telemetria simulada. A leitura de radar ainda precisa ser comparada em voo na build instalada.
+
+### Módulo Aproximação automático — prévia em desenvolvimento
+
+**Implementado em desenvolvimento; ainda não incluído nos downloads atuais da beta.3.** Aproximação é um módulo automático separado. O módulo Voo mantém seu layout e volta a aparecer quando a Aproximação termina.
+
+- **Entrada:** jogador sentado em uma nave identificada, altura de radar válida **abaixo de 150 m** e velocidade vertical válida negativa (descida).
+- **Permanência:** nivelar, subir, perder somente a leitura de velocidade vertical ou ficar entre **150 e 180 m, inclusive**, mantém a Aproximação já ativa.
+- **Saída:** altura de radar **acima de 180 m**, radar indisponível ou expirado, troca de nave, saída do assento ou desconexão. A altitude principal nunca substitui o radar, e leituras da nave anterior não são reaproveitadas.
+
+A altura de radar passa a ser o maior número, ao lado da velocidade vertical, unidade, seta e direção recebida. Zero indica voo nivelado; um valor indisponível não indica subida nem descida. A faixa de largura inteira do trem mostra **RECOLHIDO**, **EM TRÂNSITO**, **BAIXADO** ou **SEM LEITURA**, conforme a telemetria. Trem conhecido não totalmente baixado fica em âmbar até a regra independente existente: vermelho **estritamente abaixo de 100 m**, nunca em 100 m exatos, com trem totalmente baixado ou estado desconhecido. O mesmo indicador do trem é reutilizado, sem criar um segundo alerta.
+
+O rumo fica compacto no topo. Velocidade e altitude principal ficam numa linha secundária; o modelo 3D menor mantém seus controles, com reservas, sistemas e assistências abaixo. Avisos ativos da nave continuam visíveis. Cores e tipografia do fabricante, tradução PT/EN, movimento reduzido e reorganização em telas estreitas foram preservados. O verde-oliva desta prévia pertence ao tema Anvil.
+
+![Aproximação em português em 1920×1080, com telemetria simulada](docs/images/05-aproximacao-pt-1920.png)
+
+*Prévia em desenvolvimento com telemetria simulada: radar a 128 m, descida a 4,2 m/s, trem recolhido em âmbar e alerta do trem desligado. Os indicadores vermelhos RADAR/MÍSSIL são avisos ativos independentes simulados. A imagem do mockup não é usada como fundo.*
+
+Validação: **39 testes JavaScript**, **49 testes Python** e **cinco configurações de navegador** passaram, cobrindo português e inglês em 1920×1080 e 1366×768, tela estreita, movimento reduzido, transições dos limites, ausência de leitura e troca de fabricante. Veja o [relatório bilíngue de validação e capturas](docs/approach-validation.md) e o [changelog](CHANGELOG.md#português-brasil). Ainda é necessário comparar em voo real, na build instalada, a altura de radar, o sinal da velocidade vertical, as transições do trem e a troca automática entre módulos.
 
 ### Sistemas e assistências
 
@@ -487,6 +525,8 @@ Campos ausentes não significam automaticamente zero, desligado ou ambiente segu
 Para relatar um problema, **[abra uma issue](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/issues)** com a versão do GFD, a build do Star Citizen, a nave, o comportamento esperado e uma captura de tela, se possível. Remova informações pessoais antes de anexar arquivos.
 
 ### Atualizações
+
+O [changelog](CHANGELOG.md#português-brasil) separa mudanças em desenvolvimento dos pacotes publicados. A [prévia de Aproximação](#módulo-aproximação-automático--prévia-em-desenvolvimento) ainda não está incluída nos ZIPs atuais da beta.3.
 
 **A atualização é manual nesta versão. O atualizador automático ainda não está implementado.**
 

@@ -1,0 +1,27 @@
+[
+  {
+    "case": "approach-pt-1920x1080",
+    "reducedMotion": false,
+    "result": "passed"
+  },
+  {
+    "case": "approach-en-1920x1080",
+    "reducedMotion": false,
+    "result": "passed"
+  },
+  {
+    "case": "approach-pt-1366x768",
+    "reducedMotion": true,
+    "result": "passed"
+  },
+  {
+    "case": "approach-en-1366x768",
+    "reducedMotion": true,
+    "result": "passed"
+  },
+  {
+    "case": "approach-pt-390x844",
+    "reducedMotion": true,
+    "result": "passed"
+  }
+]
