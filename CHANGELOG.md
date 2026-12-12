@@ -4,6 +4,15 @@
 
 ## English
 
+### 0.1.0-beta.5 — 2026-12-11
+
+- Added automatic Gunner mode for the confirmed seated GUNNER role in an identified ship, with separate power/readiness indicators, a dynamic ready count, and friendly names for recognized stations.
+- Scoped weapon lists by ship, role, and seat; missing readings stay unknown and previous-station weapons are cleared.
+- Reused the actual 3D ship view, alerts, systems, manufacturer themes, localization, and instruments. Flight and Approach restore their layout on return to the pilot seat; Approach does not replace Gunner.
+- Published [English and Portuguese demonstration screenshots](docs/gunner-validation.md) from the implemented interface, explicitly marked as simulated telemetry.
+- Passed 43 JavaScript tests, 49 Python tests, five Gunner and five Approach browser configurations, and frozen-executable checks for Lite and Complete. Checked matching dashboard hashes, identical EXEs, ZIP integrity, and 0/251 ship models.
+- Both [beta.5 downloads](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/tag/v0.1.0-beta.5) include the update. The real API role/seat observation is distinguished from simulated UI validation; no ammo estimates, target data, turret angles, or firing controls are claimed.
+
 ### 0.1.0-beta.4 — 2026-12-11
 
 Automatic **Approach** is included as a separate module in both [0.1.0-beta.4 ZIP downloads](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/tag/v0.1.0-beta.4). Lite and Complete contain the same updated EXE. Previous release files remain unchanged.
@@ -20,6 +29,15 @@ Automatic **Approach** is included as a separate module in both [0.1.0-beta.4 ZI
 Published package history remains available in [GitHub Releases](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases).
 
 ## Português (Brasil)
+
+### 0.1.0-beta.5 — 11/12/2026
+
+- Adicionado modo Artilheiro automático para função GUNNER confirmada, sentado em nave identificada, com alimentação/prontidão separadas, contagem dinâmica de armas prontas e nomes amigáveis para estações reconhecidas.
+- Separadas as listas de armas por nave, função e assento; leituras ausentes permanecem desconhecidas e armas da estação anterior são descartadas.
+- Reutilizados o modelo 3D real, alertas, sistemas, temas dos fabricantes, tradução e instrumentos. Voo e Aproximação recuperam o layout ao voltar ao piloto; Aproximação não substitui Artilheiro.
+- Publicadas [capturas de demonstração em português e inglês](docs/gunner-validation.md) da interface implementada, identificadas como telemetria simulada.
+- Passaram 43 testes JavaScript, 49 testes Python, cinco configurações de navegador do Artilheiro e cinco da Aproximação, além das verificações do executável nas edições Leve e Completa. Conferidos hashes do painel, EXEs iguais, integridade dos ZIPs e 0/251 modelos.
+- Os dois [downloads da beta.5](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/tag/v0.1.0-beta.5) incluem a atualização. A observação real da função/assento é distinguida da validação simulada da interface; não há estimativa de munição, dados de alvo, ângulos de turret ou comandos de disparo.
 
 ### 0.1.0-beta.4 — 11/12/2026
 

@@ -1,0 +1,42 @@
+[
+  {
+    "language": "pt",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "passed": true
+  },
+  {
+    "language": "en",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "passed": true
+  },
+  {
+    "language": "pt",
+    "viewport": [
+      1366,
+      768
+    ],
+    "passed": true
+  },
+  {
+    "language": "en",
+    "viewport": [
+      1366,
+      768
+    ],
+    "passed": true
+  },
+  {
+    "language": "pt",
+    "viewport": [
+      390,
+      844
+    ],
+    "passed": true
+  }
+]

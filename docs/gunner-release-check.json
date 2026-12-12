@@ -1,0 +1,37 @@
+{
+  "version": "0.1.0-beta.5",
+  "javascriptTests": 43,
+  "pythonTests": 49,
+  "browserConfigurations": {
+    "gunner": 5,
+    "approachRegression": 5
+  },
+  "frozenSelfTests": [
+    "executable",
+    "Leve",
+    "Completa"
+  ],
+  "frozenGunnerRoleAndTwoWeapons": true,
+  "embeddedShipGlbs": 0,
+  "packagedAssetsMatchTestedSource": true,
+  "packages": [
+    {
+      "edition": "Leve",
+      "file": "Galaxy-Flight-Deck-Leve-Windows.zip",
+      "bytes": 20344847,
+      "sha256": "05dc1122577eba1c3006db093935fb4d1c67fa36e37bcf83e15744eb4b18ad5b",
+      "modelCount": 0,
+      "exeSha256": "4855426aea2611e5f155998cd34ac7f42f6f1f299e3f6f111f615e2e04e7ffe4"
+    },
+    {
+      "edition": "Completa",
+      "file": "Galaxy-Flight-Deck-Completa-Windows.zip",
+      "bytes": 728653364,
+      "sha256": "7dcd6105e550f8708e6b3d1c3d4f1ce5065699df85e3ed89134a8145431ca225",
+      "modelCount": 251,
+      "exeSha256": "4855426aea2611e5f155998cd34ac7f42f6f1f299e3f6f111f615e2e04e7ffe4"
+    }
+  ],
+  "liveApiObservation": "GUNNER role, Ironclad forward seat, two Shredder S3 weapons; 60 packets",
+  "interfaceValidation": "simulated telemetry; live transitions at additional stations pending"
+}
