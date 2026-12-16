@@ -4,6 +4,13 @@
 
 ## English
 
+### 0.6.1 — 2026-12-15
+
+- Saves the tablet password in the current Windows profile on first activation and reuses it after restarting GFD.
+- Shows the app version in the Windows launcher title.
+- Embeds the three PT-BR tablet setup screenshots in the [English manual](README.md#tablet-mode), with English descriptions.
+- Passed 60 Python tests, 43 JavaScript tests, and frozen self-tests for both editions. The same password authenticated a tablet request after the server was restarted in a separate process. Physical tablet testing remains pending.
+
 ### 0.1.0-beta.6 — 2026-12-15
 
 - Added [tablet mode](README.md#tablet-mode) to Lite and Complete. The local dashboard provides read-only telemetry with a temporary password.
@@ -37,6 +44,13 @@ Automatic **Approach** is included as a separate module in both [0.1.0-beta.4 ZI
 Published package history remains available in [GitHub Releases](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases).
 
 ## Português (Brasil)
+
+### 0.6.1 — 15/12/2026
+
+- Guarda a senha do tablet na primeira ativação e reutiliza a mesma depois de reabrir o GFD com o mesmo usuário do Windows.
+- Mostra a versão do aplicativo no título do lançador.
+- Inclui as três capturas em PT-BR no [manual em inglês](README.md#tablet-mode), com descrições em inglês.
+- Passaram 60 testes Python, 43 testes JavaScript e os autotestes dos dois executáveis empacotados. A mesma senha autenticou uma conexão depois que o servidor foi reiniciado em outro processo. O teste em um tablet físico segue pendente.
 
 ### 0.1.0-beta.6 — 15/12/2026
 

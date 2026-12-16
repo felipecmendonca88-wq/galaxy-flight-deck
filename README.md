@@ -18,14 +18,14 @@
 
 | Edition | ZIP size | Ship models | Download |
 | --- | --- | --- | --- |
-| **Lite (Leve)** | **22.1 MB** | **None included.** The model downloads the first time its ship is identified and is then cached. | **[Download Lite](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.6/Galaxy-Flight-Deck-Leve-Windows.zip)** |
-| **Complete (Completa)** | **730.4 MB** | **251 models** in the `Modelos` folder next to the executable. Uses local files first; an internet connection may be needed for a missing model. | **[Download Complete](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.6/Galaxy-Flight-Deck-Completa-Windows.zip)** |
+| **Lite (Leve)** | **22.1 MB** | **None included.** The model downloads the first time its ship is identified and is then cached. | **[Download Lite](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.6.1/Galaxy-Flight-Deck-Leve-Windows.zip)** |
+| **Complete (Completa)** | **730.5 MB** | **251 models** in the `Modelos` folder next to the executable. Uses local files first; an internet connection may be needed for a missing model. | **[Download Complete](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.6.1/Galaxy-Flight-Deck-Completa-Windows.zip)** |
 
 Both editions use the same program, with **no ship models embedded in the EXE**. Both include the generic player avatar, catalog, fonts, and interface. Lite also excludes the 12 models included in beta.1.
 
-**[Release history](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[ZIP checksums](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.6/SHA256.txt)** · **[List of 251 models and hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.6/MODELOS-Completa.json)**
+**[Release history](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[ZIP checksums](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.6.1/SHA256.txt)** · **[List of 251 models and hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.6.1/MODELOS-Completa.json)**
 
-Current version **0.1.0-beta.6** adds [tablet mode](#tablet-mode) to both Windows editions. The portable dashboard runs on the PC without installing Python. Windows may request administrator approval when enabling tablet access.
+Current version **0.6.1** reuses your saved [tablet password](#tablet-mode) in both Windows editions. The portable dashboard runs on the PC without installing Python. Windows may request administrator approval when enabling tablet access.
 
 ![GFD in ship mode: F7A Hornet Mk II, instruments, weapons, countermeasures, and flight assists](docs/images/01-painel-anvil.jpg)
 
@@ -58,14 +58,22 @@ The first-run setup persists the `GRPC_CLIENT_SERVER_ENABLED=true` environment v
 
 1. Connect the tablet to the same trusted local network as the Windows PC running Star Citizen and GFD. The PC can use Ethernet while the tablet uses Wi-Fi.
 2. In the GFD launcher, select **Use on tablet**, choose the network adapter, and select **Enable access**. If Windows marks the network as Public, confirm that you trust it. Approve the Windows Firewall prompt if it appears.
-3. Scan the QR code with the tablet camera or enter the displayed `http://` address in its browser. Use `gfd` and the temporary password shown on the PC.
+3. Scan the QR code with the tablet camera or enter the displayed `http://` address in its browser. Use `gfd` and the password shown on the PC.
 4. Keep the sharing window open. Select **Disable access** or close that window to end the session.
 
-The tablet dashboard is read-only. Each activation generates a new password. The Windows Firewall rule is scoped to GFD, its TCP port, the selected adapter, network profile, and local subnet.
+GFD creates a password on first activation and protects it in your Windows profile. Closing the sharing window ends the read-only session. The password stays the same when you enable access again or reopen GFD under the same Windows user. If your tablet browser offers to save the login, save it for the same address.
+
+The Windows Firewall rule is scoped to GFD, its TCP port, the selected adapter, network profile, and local subnet.
+
+The screenshots show the Brazilian Portuguese interface. The address and password are examples, and the dashboard uses simulated telemetry.
+
+![Choose the PC network adapter and enable tablet access](docs/images/15-tablet-selecao-rede.jpg)
+
+![Scan the QR code to open GFD on the tablet](docs/images/16-tablet-qr-code.jpg)
 
 ![Tablet dashboard in Approach mode with simulated telemetry](docs/images/17-tablet-aproximacao.png)
 
-[Launcher and QR code screenshots](#usar-no-tablet) · [Tablet release notes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/tag/v0.1.0-beta.6)
+[Portuguese tablet guide](#usar-no-tablet) · [Tablet release notes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/tag/v0.6.1)
 
 ### Dashboard language
 
@@ -261,7 +269,7 @@ To report a problem, [open an issue](https://github.com/felipecmendonca88-wq/gal
 
 ### Updates
 
-The [changelog](CHANGELOG.md#english) lists the changes in beta.6, including [tablet mode](#tablet-mode).
+The [changelog](CHANGELOG.md#english) lists the changes in 0.6.1, including the [saved tablet password](#tablet-mode).
 
 **Updates are manual in this release. There is no automatic updater yet.**
 
@@ -304,7 +312,7 @@ Documentation reviewed on **December 10, 2026**. These open questions are neithe
 | Item | Documented status |
 | --- | --- |
 | Game telemetry | No official authorization specific to GFD's telemetry integration was found. The [RSI fandom FAQ](https://support.robertsspaceindustries.com/hc/en-us/articles/115013196127-Fandom-FAQ-Videos-writing-and-more) says fan tools are not automatically authorized and may be subject to measures under the terms. |
-| Ship models | In **0.1.0-beta.6**, the EXE contains no ship models. Lite ships without these files; Complete distributes **251 GLBs outside the EXE**. Specific redistribution permission remains unconfirmed. Availability on FleetYards and packaging the files separately do not establish that permission. See the [RSI fan policy](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
+| Ship models | In **0.6.1**, the EXE contains no ship models. Lite ships without these files; Complete distributes **251 GLBs outside the EXE**. Specific redistribution permission remains unconfirmed. Availability on FleetYards and packaging the files separately do not establish that permission. See the [RSI fan policy](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
 | Screenshots and visual identity | The screenshots show a fan interface with simulated data. The models and brands shown belong to their respective owners. The images do not indicate CIG/RSI endorsement. The community identification in the images still needs review against the [fan policy](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
 
 The existence of the API, attribution, and free distribution do not replace any required permission. Review the [Terms of Service](https://robertsspaceindustries.com/en/tos/) and the [EULA](https://robertsspaceindustries.com/en/eula). This page does not guarantee legal compliance or that no measures will be taken.
@@ -346,14 +354,14 @@ Foi pensado para ficar aberto no navegador de um segundo monitor ou tablet, com 
 
 | Edição | Tamanho do ZIP | Modelos de naves | Download |
 | --- | --- | --- | --- |
-| **Leve** | **22,1 MB** | **Nenhum incluído.** Baixa no primeiro uso de cada nave e reutiliza o cache. | **[Baixar Leve](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.6/Galaxy-Flight-Deck-Leve-Windows.zip)** |
-| **Completa** | **730,4 MB** | **251 modelos** na pasta `Modelos`, ao lado do executável. Usa os arquivos locais primeiro; pode precisar de internet se faltar um modelo. | **[Baixar Completa](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.6/Galaxy-Flight-Deck-Completa-Windows.zip)** |
+| **Leve** | **22,1 MB** | **Nenhum incluído.** Baixa no primeiro uso de cada nave e reutiliza o cache. | **[Baixar Leve](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.6.1/Galaxy-Flight-Deck-Leve-Windows.zip)** |
+| **Completa** | **730,5 MB** | **251 modelos** na pasta `Modelos`, ao lado do executável. Usa os arquivos locais primeiro; pode precisar de internet se faltar um modelo. | **[Baixar Completa](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.6.1/Galaxy-Flight-Deck-Completa-Windows.zip)** |
 
 Escolha uma edição. As duas usam o mesmo programa, **sem modelos de naves dentro do EXE**. O avatar genérico do jogador, o catálogo, as fontes e a interface acompanham ambas. A Leve também exclui os 12 modelos que estavam incluídos na beta.1.
 
-**[Ver versões e mudanças](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[Checksums dos ZIPs](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.6/SHA256.txt)** · **[Lista dos 251 modelos e hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.1.0-beta.6/MODELOS-Completa.json)**
+**[Ver versões e mudanças](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[Checksums dos ZIPs](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.6.1/SHA256.txt)** · **[Lista dos 251 modelos e hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.6.1/MODELOS-Completa.json)**
 
-A versão **0.1.0-beta.6** inclui o [modo tablet](#usar-no-tablet) nas duas edições para Windows. O painel portátil roda no PC sem instalar Python. O Windows pode pedir autorização de administrador ao habilitar o acesso para tablet.
+A versão **0.6.1** reutiliza a [senha do tablet](#usar-no-tablet) nas duas edições para Windows. O painel portátil roda no PC sem instalar Python. O Windows pode pedir autorização de administrador ao habilitar o acesso para tablet.
 
 ![GFD no modo nave: F7A Hornet Mk II, instrumentos, armas, contramedidas e assistências](docs/images/01-painel-anvil.jpg)
 
@@ -386,10 +394,12 @@ A configuração inicial corresponde à variável de ambiente `GRPC_CLIENT_SERVE
 
 1. Conecte o tablet à mesma rede de confiança do PC que executa o Star Citizen e o GFD. O PC pode estar ligado por cabo e o tablet pelo Wi-Fi.
 2. No lançador, clique em **Usar no tablet**, escolha o adaptador dessa rede e clique em **Ativar acesso**. Se o Windows marcar a rede como Pública, confirme que você confia nela. Autorize o Firewall do Windows se solicitado.
-3. Leia o QR code com a câmera ou digite no navegador do tablet o endereço `http://` exibido. Use `gfd` e a senha temporária mostrada no PC.
+3. Leia o QR code com a câmera ou digite no navegador do tablet o endereço `http://` exibido. Use `gfd` e a senha mostrada no PC.
 4. Mantenha a janela de compartilhamento aberta. **Desativar acesso** ou fechar a janela encerra a sessão.
 
-O painel do tablet é somente leitura. Cada ativação gera uma nova senha. A regra do Firewall do Windows é limitada ao GFD, à sua porta TCP, ao adaptador, ao perfil de rede e à sub-rede selecionados.
+O GFD cria uma senha na primeira ativação e a protege no perfil do Windows. Fechar a janela encerra a sessão de leitura. A senha continua a mesma ao reativar o acesso ou abrir o GFD novamente com o mesmo usuário do Windows. Se o navegador oferecer a opção de salvar o login, use-a para as próximas visitas ao mesmo endereço.
+
+A regra do Firewall do Windows é limitada ao GFD, à sua porta TCP, ao adaptador, ao perfil de rede e à sub-rede selecionados.
 
 ![Tela de seleção da rede no GFD](docs/images/15-tablet-selecao-rede.jpg)
 
@@ -399,7 +409,7 @@ O painel do tablet é somente leitura. Cada ativação gera uma nova senha. A re
 
 *O endereço e a senha das capturas são de exemplo.*
 
-[Notas da versão do modo tablet](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/tag/v0.1.0-beta.6)
+[Notas da versão do modo tablet](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/tag/v0.6.1)
 
 ### Idioma do painel
 
@@ -601,7 +611,7 @@ Para relatar um problema, **[abra uma issue](https://github.com/felipecmendonca8
 
 ### Atualizações
 
-O [changelog](CHANGELOG.md#português-brasil) lista as mudanças da beta.6, incluindo o [modo tablet](#usar-no-tablet).
+O [changelog](CHANGELOG.md#português-brasil) lista as mudanças da 0.6.1, incluindo a [senha fixa no tablet](#usar-no-tablet).
 
 **A atualização é manual nesta versão. O atualizador automático ainda não está implementado.**
 
@@ -644,7 +654,7 @@ Conferência documental em **10 de dezembro de 2026**. As pendências abaixo nã
 | Item | Situação verificada |
 | --- | --- |
 | Telemetria do jogo | Não foi localizada autorização oficial específica para esta integração do GFD. A [FAQ de código de fãs da RSI](https://support.robertsspaceindustries.com/hc/en-us/articles/115013196127-Fandom-FAQ-Videos-writing-and-more) informa que ferramentas de fãs não são automaticamente autorizadas e podem estar sujeitas a medidas previstas nos termos. |
-| Modelos de naves | Na **0.1.0-beta.6**, o EXE não contém modelos de naves. A Leve não inclui esses arquivos; a Completa distribui **251 GLBs externos ao EXE**. A permissão específica para redistribuir os modelos no GFD permanece não confirmada. A disponibilidade no FleetYards e a separação em outra pasta não comprovam esse direito. Consulte a [política de fãs da RSI](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
+| Modelos de naves | Na **0.6.1**, o EXE não contém modelos de naves. A Leve não inclui esses arquivos; a Completa distribui **251 GLBs externos ao EXE**. A permissão específica para redistribuir os modelos no GFD permanece não confirmada. A disponibilidade no FleetYards e a separação em outra pasta não comprovam esse direito. Consulte a [política de fãs da RSI](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
 | Imagens e identidade visual | As capturas mostram uma interface de fã com dados simulados. Modelos e marcas exibidos continuam pertencendo aos respectivos titulares; as imagens não demonstram endosso da CIG/RSI. A identificação comunitária nas próprias imagens ainda precisa ser revisada conforme a [política de fãs](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
 
 A existência técnica da API, os créditos e a distribuição gratuita não substituem uma permissão quando ela for exigida. O uso deve ser avaliado conforme os [Termos de Serviço](https://robertsspaceindustries.com/en/tos/) e a [EULA](https://robertsspaceindustries.com/en/eula). Esta página não promete ausência de sanções nem garantia jurídica.
