@@ -4,6 +4,13 @@
 
 ## English
 
+### 0.7.0-beta — 2026-12-15
+
+- The dashboard reflows automatically as the browser window changes size. Wide and ultrawide landscape screens place the instruments alongside the ship model; tall screens, including 9:21 portrait ultrawide, place primary readings above it.
+- Compact windows fit more instrumentation near the top. In portrait and compact Gunner layouts, shared readings appear above the ship model. Player vitals come first on small screens, and large balances stay within the panel.
+- Added [windowed use instructions](README.md#responsive-layout-and-windowed-use), including pinning the browser window with Microsoft PowerToys.
+- Verified Flight, Approach, Gunner, Player, and the waiting screen in nine viewport sizes and both languages with simulated telemetry. In-game overlay testing is pending.
+
 ### 0.6.1 — 2026-12-15
 
 - Saves the tablet password in the current Windows profile on first activation and reuses it after restarting GFD.
@@ -44,6 +51,13 @@ Automatic **Approach** is included as a separate module in both [0.1.0-beta.4 ZI
 Published package history remains available in [GitHub Releases](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases).
 
 ## Português (Brasil)
+
+### 0.7.0-beta — 15/12/2026
+
+- O painel se reorganiza ao redimensionar o navegador. Em wide e ultrawide horizontal, os instrumentos ficam ao lado do modelo da nave. Em telas altas, incluindo 9:21, as leituras principais vêm primeiro e o 3D fica abaixo.
+- Janelas compactas mostram mais instrumentos no início. No Artilheiro em telas altas ou janelas pequenas, as leituras compartilhadas aparecem antes do 3D. Os sinais vitais vêm primeiro em telas pequenas e os saldos longos cabem no cartão.
+- Incluídas [instruções de uso em janela](README.md#layout-responsivo-e-uso-em-janela), com opção de fixar o navegador via Microsoft PowerToys.
+- Voo, Aproximação, Artilheiro, Jogador e tela de espera foram verificados em nove tamanhos, em português e inglês, com telemetria simulada. O teste de sobreposição dentro do jogo está pendente.
 
 ### 0.6.1 — 15/12/2026
 

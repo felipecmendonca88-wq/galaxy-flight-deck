@@ -1,6 +1,6 @@
 # Galaxy Flight Deck
 
-[English](#english) · [Português (Brasil)](#português-brasil) · [Tablet mode](#tablet-mode) / [Modo tablet](#usar-no-tablet) · [Changelog / Histórico de mudanças](CHANGELOG.md)
+[English](#english) · [Português (Brasil)](#português-brasil) · [Responsive layout](#responsive-layout-and-windowed-use) / [Layout responsivo](#layout-responsivo-e-uso-em-janela) · [Tablet mode](#tablet-mode) / [Modo tablet](#usar-no-tablet) · [Changelog / Histórico de mudanças](CHANGELOG.md)
 
 ## English
 
@@ -10,22 +10,22 @@
 
 > **Before downloading:** This is an experimental release. Specific authorization for the telemetry integration and redistribution of the Complete edition's ship models has not been confirmed. See [Rights and permissions](#rights-and-permissions). These notices do not replace any required permissions.
 
-**Your Star Citizen instrument panel on a second screen.**
+**Your Star Citizen instrument panel in a resizable browser window.**
 
-**Galaxy Flight Deck (GFD)** is a local dashboard with an English and Brazilian Portuguese interface. In flight, it brings together instruments, system status, and a 3D view of your ship. As a gunner, it prioritizes station weapons, power, and readiness. On foot or in EVA, it automatically switches to the available player readings. It is designed for a browser on a second monitor or tablet, with key readings up front and a look that follows the ship manufacturer.
+**Galaxy Flight Deck (GFD)** is a local dashboard with an English and Brazilian Portuguese interface. In flight, it brings together instruments, system status, and a 3D view of your ship. As a gunner, it prioritizes station weapons, power, and readiness. On foot or in EVA, it automatically switches to the available player readings. It runs in your browser on a monitor or tablet, with key readings up front and a look that follows the ship manufacturer.
 
 ### Windows downloads
 
 | Edition | ZIP size | Ship models | Download |
 | --- | --- | --- | --- |
-| **Lite (Leve)** | **22.1 MB** | **None included.** The model downloads the first time its ship is identified and is then cached. | **[Download Lite](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.6.1/Galaxy-Flight-Deck-Leve-Windows.zip)** |
-| **Complete (Completa)** | **730.5 MB** | **251 models** in the `Modelos` folder next to the executable. Uses local files first; an internet connection may be needed for a missing model. | **[Download Complete](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.6.1/Galaxy-Flight-Deck-Completa-Windows.zip)** |
+| **Lite (Leve)** | **22.1 MB** | **None included.** The model downloads the first time its ship is identified and is then cached. | **[Download Lite](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.0-beta/Galaxy-Flight-Deck-Leve-Windows.zip)** |
+| **Complete (Completa)** | **730.5 MB** | **251 models** in the `Modelos` folder next to the executable. Uses local files first; an internet connection may be needed for a missing model. | **[Download Complete](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.0-beta/Galaxy-Flight-Deck-Completa-Windows.zip)** |
 
 Both editions use the same program, with **no ship models embedded in the EXE**. Both include the generic player avatar, catalog, fonts, and interface. Lite also excludes the 12 models included in beta.1.
 
-**[Release history](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[ZIP checksums](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.6.1/SHA256.txt)** · **[List of 251 models and hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.6.1/MODELOS-Completa.json)**
+**[Release history](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[ZIP checksums](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.0-beta/SHA256.txt)** · **[List of 251 models and hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.0-beta/MODELOS-Completa.json)**
 
-Current version **0.6.1** reuses your saved [tablet password](#tablet-mode) in both Windows editions. The portable dashboard runs on the PC without installing Python. Windows may request administrator approval when enabling tablet access.
+**Beta 0.7 (`0.7.0-beta`)** adds layouts for widescreen, ultrawide, and compact windows in both Windows editions. Tablet access continues to use the [saved password](#tablet-mode). The portable dashboard runs on the PC without installing Python. Windows may request administrator approval when enabling tablet access.
 
 ![GFD in ship mode: F7A Hornet Mk II, instruments, weapons, countermeasures, and flight assists](docs/images/01-painel-anvil.jpg)
 
@@ -38,7 +38,7 @@ Current version **0.6.1** reuses your saved [tablet password](#tablet-mode) in b
 - A 64-bit Windows PC with Star Citizen installed.
 - A game build that exposes the local telemetry API.
 - A WebGL-capable browser for 3D models.
-- A second monitor or a tablet on the same trusted local network.
+- For tablet access, connect the tablet to the same trusted local network as the PC.
 - An internet connection to download the program. Lite also downloads uncached ship models on first use. Complete includes all 251 catalog models and only needs a connection for a model if the local file is missing and there is no cached copy.
 
 #### First run
@@ -47,12 +47,20 @@ Current version **0.6.1** reuses your saved [tablet password](#tablet-mode) in b
 2. Open **Galaxy Flight Deck.exe**.
 3. On first setup, the launcher enables telemetry for your Windows user.
 4. **Fully close Star Citizen and the RSI Launcher**, including the launcher icon in the system tray. Open the launcher again and enter the game to apply the setting.
-5. The dashboard opens in your PC browser. Move it to a second monitor or follow the [tablet setup](#tablet-mode).
+5. The dashboard opens in your PC browser. Resize the window, press **F11** to fill the monitor, or follow the [tablet setup](#tablet-mode).
 6. Keep the GFD launcher window open while using the panel. Its exit button stops the server it started.
 
 If the browser does not open automatically, visit **<http://127.0.0.1:8420/>** on the same computer.
 
 The first-run setup persists the `GRPC_CLIENT_SERVER_ENABLED=true` environment variable for your Windows user only. You do not need to repeat this each time you open the dashboard.
+
+### Responsive layout and windowed use
+
+The dashboard adapts as you resize the browser. Instruments and the 3D view sit side by side on wide and 21:9 ultrawide screens. On tall screens, including 9:21 portrait ultrawide, primary readings come first and the ship model sits below. Compact windows keep the main readings up front and let you scroll to the remaining sections.
+
+To pin the browser window above other windows, enable Microsoft PowerToys **Always On Top**, focus the GFD window, and press **Win + Ctrl + T**. In-game overlay testing is pending. [Microsoft PowerToys documentation](https://learn.microsoft.com/en-us/windows/powertoys/always-on-top)
+
+[View the 9:21 dashboard at 1080 × 2520 with simulated telemetry](docs/images/18-ultrawide-vertical-pt.jpg)
 
 ### Tablet mode
 
@@ -269,7 +277,7 @@ To report a problem, [open an issue](https://github.com/felipecmendonca88-wq/gal
 
 ### Updates
 
-The [changelog](CHANGELOG.md#english) lists the changes in 0.6.1, including the [saved tablet password](#tablet-mode).
+See the [changelog](CHANGELOG.md#english) for Beta 0.7 and earlier releases.
 
 **Updates are manual in this release. There is no automatic updater yet.**
 
@@ -312,7 +320,7 @@ Documentation reviewed on **December 10, 2026**. These open questions are neithe
 | Item | Documented status |
 | --- | --- |
 | Game telemetry | No official authorization specific to GFD's telemetry integration was found. The [RSI fandom FAQ](https://support.robertsspaceindustries.com/hc/en-us/articles/115013196127-Fandom-FAQ-Videos-writing-and-more) says fan tools are not automatically authorized and may be subject to measures under the terms. |
-| Ship models | In **0.6.1**, the EXE contains no ship models. Lite ships without these files; Complete distributes **251 GLBs outside the EXE**. Specific redistribution permission remains unconfirmed. Availability on FleetYards and packaging the files separately do not establish that permission. See the [RSI fan policy](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
+| Ship models | The EXE contains no ship models. Lite ships without these files; Complete distributes **251 GLBs outside the EXE**. Specific redistribution permission remains unconfirmed. Availability on FleetYards and packaging the files separately do not establish that permission. See the [RSI fan policy](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
 | Screenshots and visual identity | The screenshots show a fan interface with simulated data. The models and brands shown belong to their respective owners. The images do not indicate CIG/RSI endorsement. The community identification in the images still needs review against the [fan policy](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
 
 The existence of the API, attribution, and free distribution do not replace any required permission. Review the [Terms of Service](https://robertsspaceindustries.com/en/tos/) and the [EULA](https://robertsspaceindustries.com/en/eula). This page does not guarantee legal compliance or that no measures will be taken.
@@ -348,20 +356,20 @@ This repository publishes downloads, screenshots, instructions, and release hist
 
 O **Galaxy Flight Deck (GFD)** é um painel local, com interface em português e inglês, que acompanha a telemetria do Star Citizen. Durante o voo, reúne instrumentos, estados dos sistemas e uma visualização 3D da nave. Como artilheiro, prioriza as armas da estação, alimentação e prontidão. A pé ou em EVA, muda automaticamente para as informações disponíveis do jogador.
 
-Foi pensado para ficar aberto no navegador de um segundo monitor ou tablet, com os principais números em destaque e uma identidade visual que acompanha o fabricante da nave.
+Funciona no navegador do PC ou do tablet, com os principais números em destaque e uma identidade visual que acompanha o fabricante da nave.
 
 ### Downloads para Windows
 
 | Edição | Tamanho do ZIP | Modelos de naves | Download |
 | --- | --- | --- | --- |
-| **Leve** | **22,1 MB** | **Nenhum incluído.** Baixa no primeiro uso de cada nave e reutiliza o cache. | **[Baixar Leve](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.6.1/Galaxy-Flight-Deck-Leve-Windows.zip)** |
-| **Completa** | **730,5 MB** | **251 modelos** na pasta `Modelos`, ao lado do executável. Usa os arquivos locais primeiro; pode precisar de internet se faltar um modelo. | **[Baixar Completa](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.6.1/Galaxy-Flight-Deck-Completa-Windows.zip)** |
+| **Leve** | **22,1 MB** | **Nenhum incluído.** Baixa no primeiro uso de cada nave e reutiliza o cache. | **[Baixar Leve](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.0-beta/Galaxy-Flight-Deck-Leve-Windows.zip)** |
+| **Completa** | **730,5 MB** | **251 modelos** na pasta `Modelos`, ao lado do executável. Usa os arquivos locais primeiro; pode precisar de internet se faltar um modelo. | **[Baixar Completa](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.0-beta/Galaxy-Flight-Deck-Completa-Windows.zip)** |
 
 Escolha uma edição. As duas usam o mesmo programa, **sem modelos de naves dentro do EXE**. O avatar genérico do jogador, o catálogo, as fontes e a interface acompanham ambas. A Leve também exclui os 12 modelos que estavam incluídos na beta.1.
 
-**[Ver versões e mudanças](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[Checksums dos ZIPs](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.6.1/SHA256.txt)** · **[Lista dos 251 modelos e hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.6.1/MODELOS-Completa.json)**
+**[Ver versões e mudanças](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[Checksums dos ZIPs](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.0-beta/SHA256.txt)** · **[Lista dos 251 modelos e hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.0-beta/MODELOS-Completa.json)**
 
-A versão **0.6.1** reutiliza a [senha do tablet](#usar-no-tablet) nas duas edições para Windows. O painel portátil roda no PC sem instalar Python. O Windows pode pedir autorização de administrador ao habilitar o acesso para tablet.
+A **Beta 0.7 (`0.7.0-beta`)** adapta o painel a telas wide, ultrawide e janelas compactas nas duas edições para Windows. O acesso pelo tablet continua usando a [senha salva](#usar-no-tablet). O painel portátil roda no PC sem instalar Python. O Windows pode pedir autorização de administrador ao habilitar o acesso para tablet.
 
 ![GFD no modo nave: F7A Hornet Mk II, instrumentos, armas, contramedidas e assistências](docs/images/01-painel-anvil.jpg)
 
@@ -374,7 +382,7 @@ A versão **0.6.1** reutiliza a [senha do tablet](#usar-no-tablet) nas duas edi�
 - Um PC com Windows 64 bits e Star Citizen instalado.
 - Uma versão do jogo que disponibilize a API local de telemetria.
 - Um navegador com WebGL disponível para os modelos 3D.
-- Um segundo monitor ou um tablet na mesma rede local de confiança.
+- Para usar no tablet, conecte-o à mesma rede local de confiança do PC.
 - Internet para baixar o programa. Na edição Leve, o primeiro uso de cada modelo de nave exige download; depois, ele é reutilizado do cache. A Completa já inclui os 251 modelos do catálogo e só precisa de internet para obter um modelo se ele faltar na pasta `Modelos` e não estiver no cache.
 
 #### Primeira execução
@@ -383,12 +391,20 @@ A versão **0.6.1** reutiliza a [senha do tablet](#usar-no-tablet) nas duas edi�
 2. Abra **Galaxy Flight Deck.exe**.
 3. Na primeira configuração, o lançador habilita a telemetria para o seu usuário do Windows.
 4. **Feche completamente o Star Citizen e o RSI Launcher**, incluindo o ícone do launcher próximo ao relógio. Abra o launcher novamente e entre no jogo para aplicar a configuração.
-5. O painel abre no navegador do PC. Mova a janela para um segundo monitor ou siga as [instruções para tablet](#usar-no-tablet).
+5. O painel abre no navegador do PC. Redimensione a janela, pressione **F11** para preencher o monitor ou siga as [instruções para tablet](#usar-no-tablet).
 6. Mantenha a janela do lançador do GFD aberta durante o uso. O botão **Encerrar** fecha o servidor iniciado por ela.
 
 Se o navegador não abrir automaticamente, acesse **<http://127.0.0.1:8420/>** no mesmo computador.
 
 A configuração inicial corresponde à variável de ambiente `GRPC_CLIENT_SERVER_ENABLED=true`, persistida somente para o usuário do Windows. Depois de aplicada, não é necessário refazer esse passo a cada abertura do painel.
+
+### Layout responsivo e uso em janela
+
+O painel se adapta ao redimensionar o navegador. Os instrumentos e o 3D ficam lado a lado em telas wide e ultrawide horizontal (21:9). Em telas altas, incluindo ultrawide vertical (9:21), as leituras principais vêm primeiro e o modelo da nave fica abaixo. Nas janelas compactas, as leituras principais continuam no início e as demais seções ficam disponíveis por rolagem.
+
+Para fixar o navegador por cima de outras janelas, ative **Sempre Visível** no Microsoft PowerToys, coloque a janela do GFD em foco e pressione **Win + Ctrl + T**. O teste de sobreposição dentro do jogo está pendente. [Documentação do Microsoft PowerToys](https://learn.microsoft.com/pt-br/windows/powertoys/always-on-top)
+
+[Veja o painel em 9:21 a 1080 × 2520, com telemetria simulada](docs/images/18-ultrawide-vertical-pt.jpg)
 
 ### Usar no tablet
 
@@ -611,7 +627,7 @@ Para relatar um problema, **[abra uma issue](https://github.com/felipecmendonca8
 
 ### Atualizações
 
-O [changelog](CHANGELOG.md#português-brasil) lista as mudanças da 0.6.1, incluindo a [senha fixa no tablet](#usar-no-tablet).
+O [histórico de mudanças](CHANGELOG.md#português-brasil) reúne as alterações da Beta 0.7 e das versões anteriores.
 
 **A atualização é manual nesta versão. O atualizador automático ainda não está implementado.**
 
@@ -654,7 +670,7 @@ Conferência documental em **10 de dezembro de 2026**. As pendências abaixo nã
 | Item | Situação verificada |
 | --- | --- |
 | Telemetria do jogo | Não foi localizada autorização oficial específica para esta integração do GFD. A [FAQ de código de fãs da RSI](https://support.robertsspaceindustries.com/hc/en-us/articles/115013196127-Fandom-FAQ-Videos-writing-and-more) informa que ferramentas de fãs não são automaticamente autorizadas e podem estar sujeitas a medidas previstas nos termos. |
-| Modelos de naves | Na **0.6.1**, o EXE não contém modelos de naves. A Leve não inclui esses arquivos; a Completa distribui **251 GLBs externos ao EXE**. A permissão específica para redistribuir os modelos no GFD permanece não confirmada. A disponibilidade no FleetYards e a separação em outra pasta não comprovam esse direito. Consulte a [política de fãs da RSI](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
+| Modelos de naves | O EXE não contém modelos de naves. A Leve não inclui esses arquivos; a Completa distribui **251 GLBs externos ao EXE**. A permissão específica para redistribuir os modelos no GFD permanece não confirmada. A disponibilidade no FleetYards e a separação em outra pasta não comprovam esse direito. Consulte a [política de fãs da RSI](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
 | Imagens e identidade visual | As capturas mostram uma interface de fã com dados simulados. Modelos e marcas exibidos continuam pertencendo aos respectivos titulares; as imagens não demonstram endosso da CIG/RSI. A identificação comunitária nas próprias imagens ainda precisa ser revisada conforme a [política de fãs](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ). |
 
 A existência técnica da API, os créditos e a distribuição gratuita não substituem uma permissão quando ela for exigida. O uso deve ser avaliado conforme os [Termos de Serviço](https://robertsspaceindustries.com/en/tos/) e a [EULA](https://robertsspaceindustries.com/en/eula). Esta página não promete ausência de sanções nem garantia jurídica.
