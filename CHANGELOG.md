@@ -4,6 +4,14 @@
 
 ## English
 
+### 0.1.0-beta.6 — 2026-12-15
+
+- Added [tablet mode](README.md#tablet-mode) to Lite and Complete. The local dashboard provides read-only telemetry with a temporary password.
+- Added Windows adapter selection, a QR code with the selected IP address, and a scoped Windows Firewall rule with elevation when required.
+- Increased touch target sizes for dashboard and 3D controls.
+- Added bilingual instructions and [screenshots of the launcher, QR code and tablet dashboard](README.md#usar-no-tablet).
+- Verified 56 Python tests, 43 JavaScript tests, four emulated tablet configurations, and both packaged self-tests. Verified identical EXEs, ZIP checksums and 0/251 ship model files. The elevated firewall write was simulated. Physical-device testing remains pending.
+
 ### 0.1.0-beta.5 — 2026-12-11
 
 - Added automatic Gunner mode for the confirmed seated GUNNER role in an identified ship, with separate power/readiness indicators, a dynamic ready count, and friendly names for recognized stations.
@@ -29,6 +37,14 @@ Automatic **Approach** is included as a separate module in both [0.1.0-beta.4 ZI
 Published package history remains available in [GitHub Releases](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases).
 
 ## Português (Brasil)
+
+### 0.1.0-beta.6 — 15/12/2026
+
+- Incluído o [modo tablet](README.md#usar-no-tablet) na Leve e na Completa. O painel compartilha a telemetria local em modo somente leitura com senha temporária.
+- Adicionadas seleção do adaptador de rede, geração de QR code com o endereço do PC e regra limitada do Firewall do Windows, com autorização quando necessária.
+- Ampliadas as áreas de toque dos controles do painel e do modelo 3D.
+- Publicadas [instruções e capturas da escolha da rede, do QR code e do painel no tablet](README.md#usar-no-tablet).
+- Verificados 56 testes Python, 43 testes JavaScript, quatro configurações emuladas de tablet e os autotestes dos dois pacotes. Conferidos EXEs idênticos, checksums dos ZIPs e 0/251 modelos. A criação da regra elevada foi simulada. O teste em um tablet físico segue pendente.
 
 ### 0.1.0-beta.5 — 11/12/2026
 
