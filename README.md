@@ -18,14 +18,14 @@
 
 | Edition | ZIP size | Ship models | Download |
 | --- | --- | --- | --- |
-| **Lite (Leve)** | **22.1 MB** | **None included.** The model downloads the first time its ship is identified and is then cached. | **[Download Lite](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.0-beta/Galaxy-Flight-Deck-Leve-Windows.zip)** |
-| **Complete (Completa)** | **730.5 MB** | **251 models** in the `Modelos` folder next to the executable. Uses local files first; an internet connection may be needed for a missing model. | **[Download Complete](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.0-beta/Galaxy-Flight-Deck-Completa-Windows.zip)** |
+| **Lite (Leve)** | **22.6 MB** | **None included.** The model downloads the first time its ship is identified and is then cached. | **[Download Lite](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.1-beta/Galaxy-Flight-Deck-Leve-Windows.zip)** |
+| **Complete (Completa)** | **730.9 MB** | **251 models** in the `Modelos` folder next to the executable. Uses local files first; an internet connection may be needed for a missing model. | **[Download Complete](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.1-beta/Galaxy-Flight-Deck-Completa-Windows.zip)** |
 
 Both editions use the same program, with **no ship models embedded in the EXE**. Both include the generic player avatar, catalog, fonts, and interface. Lite also excludes the 12 models included in beta.1.
 
-**[Release history](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[ZIP checksums](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.0-beta/SHA256.txt)** · **[List of 251 models and hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.0-beta/MODELOS-Completa.json)**
+**[Release history](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[ZIP checksums](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.1-beta/SHA256.txt)** · **[List of 251 models and hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.1-beta/MODELOS-Completa.json)**
 
-**Beta 0.7 (`0.7.0-beta`)** adds layouts for widescreen, ultrawide, and compact windows in both Windows editions. Tablet access continues to use the [saved password](#tablet-mode). The portable dashboard runs on the PC without installing Python. Windows may request administrator approval when enabling tablet access.
+**New in `0.7.1-beta`** — Both editions have a redesigned Windows launcher with a dark sidebar. Select **Dashboard** to reopen the panel in your browser, **Tablet** to share it, or **Settings** to see the local address and telemetry setup instructions. The launcher shows the app version and the status of telemetry and tablet access. Tablet access continues to use the [saved password](#tablet-mode). The portable dashboard runs on the PC without installing Python. Windows may request administrator approval when enabling tablet access.
 
 ![GFD in ship mode: F7A Hornet Mk II, instruments, weapons, countermeasures, and flight assists](docs/images/01-painel-anvil.jpg)
 
@@ -73,7 +73,9 @@ GFD creates a password on first activation and protects it in your Windows profi
 
 The Windows Firewall rule is scoped to GFD, its TCP port, the selected adapter, network profile, and local subnet.
 
-The screenshots show the Brazilian Portuguese interface. The address and password are examples, and the dashboard uses simulated telemetry.
+**Known issue in 0.7.1-beta** — The launcher’s **Passphrase** card still reads **Not configured** after activation. Use the password displayed in **Use on tablet**.
+
+The screenshots show the Brazilian Portuguese interface from an earlier release. The address and password are examples, and the dashboard uses simulated telemetry.
 
 ![Choose the PC network adapter and enable tablet access](docs/images/15-tablet-selecao-rede.jpg)
 
@@ -85,7 +87,7 @@ The screenshots show the Brazilian Portuguese interface. The address and passwor
 
 ### Dashboard language
 
-The launcher and dashboard follow the **Windows display language**: English when Windows is set to English, Brazilian Portuguese otherwise. In Settings (⚙), choose **Automatic (Windows)**, **Português**, or **English**. The dashboard remembers your manual choice in that browser.
+The launcher and dashboard follow the **Windows display language**: English when Windows is set to English, Brazilian Portuguese otherwise. In the browser dashboard settings (⚙), choose **Automatic (Windows)**, **Português**, or **English**. The dashboard remembers your manual choice in that browser.
 
 ### How GFD follows you
 
@@ -277,7 +279,7 @@ To report a problem, [open an issue](https://github.com/felipecmendonca88-wq/gal
 
 ### Updates
 
-See the [changelog](CHANGELOG.md#english) for Beta 0.7 and earlier releases.
+See the [changelog](CHANGELOG.md#english) for 0.7.1-beta and earlier releases.
 
 **Updates are manual in this release. There is no automatic updater yet.**
 
@@ -362,14 +364,14 @@ Funciona no navegador do PC ou do tablet, com os principais números em destaque
 
 | Edição | Tamanho do ZIP | Modelos de naves | Download |
 | --- | --- | --- | --- |
-| **Leve** | **22,1 MB** | **Nenhum incluído.** Baixa no primeiro uso de cada nave e reutiliza o cache. | **[Baixar Leve](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.0-beta/Galaxy-Flight-Deck-Leve-Windows.zip)** |
-| **Completa** | **730,5 MB** | **251 modelos** na pasta `Modelos`, ao lado do executável. Usa os arquivos locais primeiro; pode precisar de internet se faltar um modelo. | **[Baixar Completa](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.0-beta/Galaxy-Flight-Deck-Completa-Windows.zip)** |
+| **Leve** | **22,6 MB** | **Nenhum incluído.** Baixa no primeiro uso de cada nave e reutiliza o cache. | **[Baixar Leve](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.1-beta/Galaxy-Flight-Deck-Leve-Windows.zip)** |
+| **Completa** | **730,9 MB** | **251 modelos** na pasta `Modelos`, ao lado do executável. Usa os arquivos locais primeiro; pode precisar de internet se faltar um modelo. | **[Baixar Completa](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.1-beta/Galaxy-Flight-Deck-Completa-Windows.zip)** |
 
 Escolha uma edição. As duas usam o mesmo programa, **sem modelos de naves dentro do EXE**. O avatar genérico do jogador, o catálogo, as fontes e a interface acompanham ambas. A Leve também exclui os 12 modelos que estavam incluídos na beta.1.
 
-**[Ver versões e mudanças](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[Checksums dos ZIPs](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.0-beta/SHA256.txt)** · **[Lista dos 251 modelos e hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.0-beta/MODELOS-Completa.json)**
+**[Ver versões e mudanças](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[Checksums dos ZIPs](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.1-beta/SHA256.txt)** · **[Lista dos 251 modelos e hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.1-beta/MODELOS-Completa.json)**
 
-A **Beta 0.7 (`0.7.0-beta`)** adapta o painel a telas wide, ultrawide e janelas compactas nas duas edições para Windows. O acesso pelo tablet continua usando a [senha salva](#usar-no-tablet). O painel portátil roda no PC sem instalar Python. O Windows pode pedir autorização de administrador ao habilitar o acesso para tablet.
+**Novidade da `0.7.1-beta`** — As duas edições têm um novo lançador para Windows com barra lateral escura. Use **Painel** para reabrir o navegador, **Tablet** para compartilhar o painel ou **Configurações** para consultar o endereço local e as instruções de telemetria. O lançador mostra a versão do aplicativo e o estado da telemetria e do acesso pelo tablet. O acesso pelo tablet continua usando a [senha salva](#usar-no-tablet). O painel portátil roda no PC sem instalar Python. O Windows pode pedir autorização de administrador ao habilitar o acesso para tablet.
 
 ![GFD no modo nave: F7A Hornet Mk II, instrumentos, armas, contramedidas e assistências](docs/images/01-painel-anvil.jpg)
 
@@ -417,19 +419,21 @@ O GFD cria uma senha na primeira ativação e a protege no perfil do Windows. Fe
 
 A regra do Firewall do Windows é limitada ao GFD, à sua porta TCP, ao adaptador, ao perfil de rede e à sub-rede selecionados.
 
+**Limitação da 0.7.1-beta** — O cartão **Passphrase** do lançador continua mostrando **Não configurada** após a ativação. Use a senha exibida na janela **Usar no tablet**.
+
 ![Tela de seleção da rede no GFD](docs/images/15-tablet-selecao-rede.jpg)
 
 ![Janela de acesso com QR code e senha de demonstração](docs/images/16-tablet-qr-code.jpg)
 
 ![Painel no tablet em modo Aproximação, com telemetria simulada](docs/images/17-tablet-aproximacao.png)
 
-*O endereço e a senha das capturas são de exemplo.*
+*As capturas são de uma versão anterior. O endereço e a senha são exemplos.*
 
 [Notas da versão do modo tablet](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/tag/v0.6.1)
 
 ### Idioma do painel
 
-O lançador e o painel acompanham o **idioma de exibição do Windows**: inglês quando o Windows está em inglês, português nos demais casos. Nas configurações (⚙), escolha **Automático (Windows)**, **Português** ou **English**. A escolha manual do painel fica salva neste navegador.
+O lançador e o painel acompanham o **idioma de exibição do Windows**: inglês quando o Windows está em inglês, português nos demais casos. Nas configurações do painel no navegador (⚙), escolha **Automático (Windows)**, **Português** ou **English**. A escolha manual do painel fica salva neste navegador.
 
 ### Como o GFD acompanha você
 
@@ -627,7 +631,7 @@ Para relatar um problema, **[abra uma issue](https://github.com/felipecmendonca8
 
 ### Atualizações
 
-O [histórico de mudanças](CHANGELOG.md#português-brasil) reúne as alterações da Beta 0.7 e das versões anteriores.
+O [histórico de mudanças](CHANGELOG.md#português-brasil) reúne as alterações da 0.7.1-beta e das versões anteriores.
 
 **A atualização é manual nesta versão. O atualizador automático ainda não está implementado.**
 

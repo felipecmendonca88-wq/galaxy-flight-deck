@@ -4,6 +4,13 @@
 
 ## English
 
+### 0.7.1-beta — 2026-12-18
+
+- Redesigned the Windows launcher for Lite and Complete. The sidebar shows the app version and gives quick access to **Dashboard**, **Tablet**, and **Settings**.
+- Added status cards for telemetry and tablet access. **Settings** displays the local dashboard address and instructions for enabling telemetry.
+- Known issue: the **Passphrase** card stays at **Not configured**. Use the password shown in **Use on tablet**.
+- Passed 60 Python tests, 43 JavaScript tests and both packaged self-tests. Verified the launcher window and local service on Windows, identical EXEs in both ZIPs, and all 251 model hashes in Complete.
+
 ### 0.7.0-beta — 2026-12-15
 
 - The dashboard reflows automatically as the browser window changes size. Wide and ultrawide landscape screens place the instruments alongside the ship model; tall screens, including 9:21 portrait ultrawide, place primary readings above it.
@@ -51,6 +58,13 @@ Automatic **Approach** is included as a separate module in both [0.1.0-beta.4 ZI
 Published package history remains available in [GitHub Releases](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases).
 
 ## Português (Brasil)
+
+### 0.7.1-beta — 18/12/2026
+
+- Novo lançador para Windows nas edições Leve e Completa. A barra lateral mostra a versão do aplicativo e dá acesso a **Painel**, **Tablet** e **Configurações**.
+- Novos cartões mostram o estado da telemetria e do acesso pelo tablet. **Configurações** exibe o endereço local do painel e as instruções para habilitar a telemetria.
+- Limitação conhecida: o cartão **Passphrase** permanece em **Não configurada**. Use a senha exibida em **Usar no tablet**.
+- Passaram 60 testes Python, 43 testes JavaScript e os autotestes das duas edições. Foram verificados a janela e o serviço local no Windows, o EXE idêntico nos dois ZIPs e os hashes dos 251 modelos da Completa.
 
 ### 0.7.0-beta — 15/12/2026
 
