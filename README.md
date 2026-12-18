@@ -18,14 +18,14 @@
 
 | Edition | ZIP size | Ship models | Download |
 | --- | --- | --- | --- |
-| **Lite (Leve)** | **22.6 MB** | **None included.** The model downloads the first time its ship is identified and is then cached. | **[Download Lite](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.1-beta/Galaxy-Flight-Deck-Leve-Windows.zip)** |
-| **Complete (Completa)** | **730.9 MB** | **251 models** in the `Modelos` folder next to the executable. Uses local files first; an internet connection may be needed for a missing model. | **[Download Complete](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.1-beta/Galaxy-Flight-Deck-Completa-Windows.zip)** |
+| **Lite (Leve)** | **22.6 MB** | **None included.** The model downloads the first time its ship is identified and is then cached. | **[Download Lite](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.2-beta/Galaxy-Flight-Deck-Leve-Windows.zip)** |
+| **Complete (Completa)** | **730.9 MB** | **251 models** in the `Modelos` folder next to the executable. Uses local files first; an internet connection may be needed for a missing model. | **[Download Complete](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.2-beta/Galaxy-Flight-Deck-Completa-Windows.zip)** |
 
 Both editions use the same program, with **no ship models embedded in the EXE**. Both include the generic player avatar, catalog, fonts, and interface. Lite also excludes the 12 models included in beta.1.
 
-**[Release history](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[ZIP checksums](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.1-beta/SHA256.txt)** · **[List of 251 models and hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.1-beta/MODELOS-Completa.json)**
+**[Release history](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[ZIP checksums](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.2-beta/SHA256.txt)** · **[List of 251 models and hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.2-beta/MODELOS-Completa.json)**
 
-**New in `0.7.1-beta`** — Both editions have a redesigned Windows launcher with a dark sidebar. Select **Dashboard** to reopen the panel in your browser, **Tablet** to share it, or **Settings** to see the local address and telemetry setup instructions. The launcher shows the app version and the status of telemetry and tablet access. Tablet access continues to use the [saved password](#tablet-mode). The portable dashboard runs on the PC without installing Python. Windows may request administrator approval when enabling tablet access.
+**New in `0.7.2-beta`** — The [tablet window](#tablet-mode) now fits its controls and highlights the username and password. Closing it keeps sharing active. Use **Reopen QR code** or **Disable tablet** in the launcher. Both editions run without installing Python. Windows may request administrator approval when enabling tablet access.
 
 ![GFD in ship mode: F7A Hornet Mk II, instruments, weapons, countermeasures, and flight assists](docs/images/01-painel-anvil.jpg)
 
@@ -67,19 +67,21 @@ To pin the browser window above other windows, enable Microsoft PowerToys **Alwa
 1. Connect the tablet to the same trusted local network as the Windows PC running Star Citizen and GFD. The PC can use Ethernet while the tablet uses Wi-Fi.
 2. In the GFD launcher, select **Use on tablet**, choose the network adapter, and select **Enable access**. If Windows marks the network as Public, confirm that you trust it. Approve the Windows Firewall prompt if it appears.
 3. Scan the QR code with the tablet camera or enter the displayed `http://` address in its browser. Use `gfd` and the password shown on the PC.
-4. Keep the sharing window open. Select **Disable access** or close that window to end the session.
+4. You can close **Use on tablet** while sharing. In the main launcher, **Reopen QR code** shows the same session and **Disable tablet** ends it. You can also choose **Disable access** in the sharing window or exit GFD.
 
-GFD creates a password on first activation and protects it in your Windows profile. Closing the sharing window ends the read-only session. The password stays the same when you enable access again or reopen GFD under the same Windows user. If your tablet browser offers to save the login, save it for the same address.
+GFD creates a password on first activation and protects it in your Windows profile. The password stays the same when you enable access again or reopen GFD under the same Windows user. If your tablet browser offers to save the login, save it for the same address.
 
 The Windows Firewall rule is scoped to GFD, its TCP port, the selected adapter, network profile, and local subnet.
 
-**Known issue in 0.7.1-beta** — The launcher’s **Passphrase** card still reads **Not configured** after activation. Use the password displayed in **Use on tablet**.
+If the QR code is unavailable, type the displayed address in the tablet browser and sign in with the credentials shown on the PC.
 
-The screenshots show the Brazilian Portuguese interface from an earlier release. The address and password are examples, and the dashboard uses simulated telemetry.
+These screenshots show the Brazilian Portuguese interface. The address and password are examples. The network selection and dashboard images are from earlier releases with simulated data.
 
 ![Choose the PC network adapter and enable tablet access](docs/images/15-tablet-selecao-rede.jpg)
 
-![Scan the QR code to open GFD on the tablet](docs/images/16-tablet-qr-code.jpg)
+![Tablet window with sample credentials and QR code](docs/images/19-tablet-qr-pt.png)
+
+![Launcher with Reopen QR code and Disable tablet controls](docs/images/20-tablet-ativo-pt.png)
 
 ![Tablet dashboard in Approach mode with simulated telemetry](docs/images/17-tablet-aproximacao.png)
 
@@ -279,7 +281,7 @@ To report a problem, [open an issue](https://github.com/felipecmendonca88-wq/gal
 
 ### Updates
 
-See the [changelog](CHANGELOG.md#english) for 0.7.1-beta and earlier releases.
+See the [changelog](CHANGELOG.md#english) for 0.7.2-beta and earlier releases.
 
 **Updates are manual in this release. There is no automatic updater yet.**
 
@@ -289,7 +291,7 @@ Check the [release history](https://github.com/felipecmendonca88-wq/galaxy-fligh
 
 ### Local operation and privacy
 
-The PC dashboard uses `127.0.0.1` by default. **Use on tablet** opens a separate password-protected HTTP listener on the selected local IP for normalized read-only telemetry. Closing the sharing window ends that session.
+The PC dashboard uses `127.0.0.1` by default. **Use on tablet** opens a separate password-protected HTTP listener on the selected local IP for normalized read-only telemetry. Sharing remains active until you disable access or exit GFD.
 
 GFD does not capture your screen, read process memory, or inject code into the game. It enables telemetry using a Windows environment setting without changing game files. The dashboard has no game macros.
 
@@ -364,14 +366,14 @@ Funciona no navegador do PC ou do tablet, com os principais números em destaque
 
 | Edição | Tamanho do ZIP | Modelos de naves | Download |
 | --- | --- | --- | --- |
-| **Leve** | **22,6 MB** | **Nenhum incluído.** Baixa no primeiro uso de cada nave e reutiliza o cache. | **[Baixar Leve](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.1-beta/Galaxy-Flight-Deck-Leve-Windows.zip)** |
-| **Completa** | **730,9 MB** | **251 modelos** na pasta `Modelos`, ao lado do executável. Usa os arquivos locais primeiro; pode precisar de internet se faltar um modelo. | **[Baixar Completa](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.1-beta/Galaxy-Flight-Deck-Completa-Windows.zip)** |
+| **Leve** | **22,6 MB** | **Nenhum incluído.** Baixa no primeiro uso de cada nave e reutiliza o cache. | **[Baixar Leve](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.2-beta/Galaxy-Flight-Deck-Leve-Windows.zip)** |
+| **Completa** | **730,9 MB** | **251 modelos** na pasta `Modelos`, ao lado do executável. Usa os arquivos locais primeiro; pode precisar de internet se faltar um modelo. | **[Baixar Completa](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.2-beta/Galaxy-Flight-Deck-Completa-Windows.zip)** |
 
 Escolha uma edição. As duas usam o mesmo programa, **sem modelos de naves dentro do EXE**. O avatar genérico do jogador, o catálogo, as fontes e a interface acompanham ambas. A Leve também exclui os 12 modelos que estavam incluídos na beta.1.
 
-**[Ver versões e mudanças](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[Checksums dos ZIPs](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.1-beta/SHA256.txt)** · **[Lista dos 251 modelos e hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.1-beta/MODELOS-Completa.json)**
+**[Ver versões e mudanças](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases)** · **[Checksums dos ZIPs](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.2-beta/SHA256.txt)** · **[Lista dos 251 modelos e hashes](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.7.2-beta/MODELOS-Completa.json)**
 
-**Novidade da `0.7.1-beta`** — As duas edições têm um novo lançador para Windows com barra lateral escura. Use **Painel** para reabrir o navegador, **Tablet** para compartilhar o painel ou **Configurações** para consultar o endereço local e as instruções de telemetria. O lançador mostra a versão do aplicativo e o estado da telemetria e do acesso pelo tablet. O acesso pelo tablet continua usando a [senha salva](#usar-no-tablet). O painel portátil roda no PC sem instalar Python. O Windows pode pedir autorização de administrador ao habilitar o acesso para tablet.
+**Novidade da `0.7.2-beta`** — A janela [Usar no tablet](#usar-no-tablet) ajusta o tamanho ao conteúdo e destaca o usuário e a senha. Fechá-la mantém o compartilhamento ativo. Use **Reabrir QR Code** ou **Desativar tablet** no lançador. As duas edições funcionam sem instalar Python. O Windows pode pedir autorização de administrador ao habilitar o acesso.
 
 ![GFD no modo nave: F7A Hornet Mk II, instrumentos, armas, contramedidas e assistências](docs/images/01-painel-anvil.jpg)
 
@@ -413,21 +415,23 @@ Para fixar o navegador por cima de outras janelas, ative **Sempre Visível** no 
 1. Conecte o tablet à mesma rede de confiança do PC que executa o Star Citizen e o GFD. O PC pode estar ligado por cabo e o tablet pelo Wi-Fi.
 2. No lançador, clique em **Usar no tablet**, escolha o adaptador dessa rede e clique em **Ativar acesso**. Se o Windows marcar a rede como Pública, confirme que você confia nela. Autorize o Firewall do Windows se solicitado.
 3. Leia o QR code com a câmera ou digite no navegador do tablet o endereço `http://` exibido. Use `gfd` e a senha mostrada no PC.
-4. Mantenha a janela de compartilhamento aberta. **Desativar acesso** ou fechar a janela encerra a sessão.
+4. Você pode fechar **Usar no tablet** sem interromper o acesso. Na tela principal, **Reabrir QR Code** mostra a mesma sessão e **Desativar tablet** encerra o acesso. Também é possível usar **Desativar acesso** na janela de compartilhamento ou encerrar o GFD.
 
-O GFD cria uma senha na primeira ativação e a protege no perfil do Windows. Fechar a janela encerra a sessão de leitura. A senha continua a mesma ao reativar o acesso ou abrir o GFD novamente com o mesmo usuário do Windows. Se o navegador oferecer a opção de salvar o login, use-a para as próximas visitas ao mesmo endereço.
+O GFD cria uma senha na primeira ativação e a protege no perfil do Windows. A senha continua a mesma ao reativar o acesso ou abrir o GFD novamente com o mesmo usuário do Windows. Se o navegador oferecer a opção de salvar o login, use-a para as próximas visitas ao mesmo endereço.
 
 A regra do Firewall do Windows é limitada ao GFD, à sua porta TCP, ao adaptador, ao perfil de rede e à sub-rede selecionados.
 
-**Limitação da 0.7.1-beta** — O cartão **Passphrase** do lançador continua mostrando **Não configurada** após a ativação. Use a senha exibida na janela **Usar no tablet**.
+Se o QR Code estiver indisponível, digite o endereço exibido no navegador do tablet e entre com as credenciais mostradas no PC.
 
 ![Tela de seleção da rede no GFD](docs/images/15-tablet-selecao-rede.jpg)
 
-![Janela de acesso com QR code e senha de demonstração](docs/images/16-tablet-qr-code.jpg)
+![Janela do tablet com credenciais de exemplo e QR Code](docs/images/19-tablet-qr-pt.png)
+
+![Lançador com os botões Reabrir QR Code e Desativar tablet](docs/images/20-tablet-ativo-pt.png)
 
 ![Painel no tablet em modo Aproximação, com telemetria simulada](docs/images/17-tablet-aproximacao.png)
 
-*As capturas são de uma versão anterior. O endereço e a senha são exemplos.*
+*O endereço e a senha são exemplos. As imagens de seleção de rede e do painel no tablet são de versões anteriores.*
 
 [Notas da versão do modo tablet](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/tag/v0.6.1)
 
@@ -631,7 +635,7 @@ Para relatar um problema, **[abra uma issue](https://github.com/felipecmendonca8
 
 ### Atualizações
 
-O [histórico de mudanças](CHANGELOG.md#português-brasil) reúne as alterações da 0.7.1-beta e das versões anteriores.
+O [histórico de mudanças](CHANGELOG.md#português-brasil) reúne as alterações da 0.7.2-beta e das versões anteriores.
 
 **A atualização é manual nesta versão. O atualizador automático ainda não está implementado.**
 
@@ -641,7 +645,7 @@ O arquivo **SHA256.txt**, disponível junto ao download, permite conferir a inte
 
 ### Funcionamento local e privacidade
 
-O painel do PC usa `127.0.0.1` por padrão. **Usar no tablet** abre um acesso HTTP separado no IP local selecionado, protegido por senha, para compartilhar a telemetria normalizada em modo somente leitura. Fechar a janela de compartilhamento encerra a sessão.
+O painel do PC usa `127.0.0.1` por padrão. **Usar no tablet** abre um acesso HTTP separado no IP local selecionado, protegido por senha, para compartilhar a telemetria normalizada em modo somente leitura. O acesso permanece ativo até você desativá-lo ou encerrar o GFD.
 
 O GFD não captura a tela, não lê memória do processo e não injeta código no jogo. A habilitação da telemetria usa a configuração de ambiente do Windows, sem modificar arquivos do Star Citizen. Não há macros de jogo no painel.
 

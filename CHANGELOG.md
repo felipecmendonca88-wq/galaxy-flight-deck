@@ -4,6 +4,12 @@
 
 ## English
 
+### 0.7.2-beta — 2026-12-18
+
+- The tablet window now resizes after network discovery and activation so **Enable access**, the address and QR code stay visible. A high-contrast block highlights the username and password.
+- Closing the sharing window keeps the current tablet session active. The main launcher now offers **Reopen QR code** and **Disable tablet**. Exiting GFD stops sharing.
+- The launcher now indicates where to find the password instead of showing an incorrect setup status. If QR rendering fails, the address and credentials remain available.
+
 ### 0.7.1-beta — 2026-12-18
 
 - Redesigned the Windows launcher for Lite and Complete. The sidebar shows the app version and gives quick access to **Dashboard**, **Tablet**, and **Settings**.
@@ -58,6 +64,12 @@ Automatic **Approach** is included as a separate module in both [0.1.0-beta.4 ZI
 Published package history remains available in [GitHub Releases](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases).
 
 ## Português (Brasil)
+
+### 0.7.2-beta — 18/12/2026
+
+- A janela do tablet se ajusta após detectar a rede e ativar o acesso para manter o botão **Ativar acesso**, o endereço e o QR Code visíveis. O usuário e a senha aparecem em destaque, com alto contraste.
+- Fechar a janela de compartilhamento mantém a sessão ativa. A tela principal ganhou **Reabrir QR Code** e **Desativar tablet**. Encerrar o GFD desliga o compartilhamento.
+- O lançador agora indica onde consultar a senha e deixou de exibir o estado incorreto de configuração. Se a geração do QR Code falhar, o endereço e as credenciais continuam disponíveis.
 
 ### 0.7.1-beta — 18/12/2026
 
