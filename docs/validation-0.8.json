@@ -1,0 +1,33 @@
+{
+  "version": "0.8",
+  "pythonTests": 78,
+  "javascriptTests": 50,
+  "responsiveCombinations": 90,
+  "sourceBranch": "codex/sc-5-live-telemetry",
+  "sourceCommit": "1fa0dd211ed7fb128e419219ad366daebae6c9bd",
+  "simulatedPackagedSelfTests": {
+    "Leve": true,
+    "Completa": true
+  },
+  "sameExecutableSha256": "3ad005df613d9f5637385d52fb9f2e45dc72c054ff9d7f544825c0bc31dc27bf",
+  "webAssetsMatchSource": true,
+  "sdkNoticesMatchPinnedSource": true,
+  "gamePassphraseLeakScanPassed": true,
+  "shipModels": {
+    "Leve": 0,
+    "Completa": 251
+  },
+  "liveTarget": "5.0.0-LIVE.13459838",
+  "liveExactBuildConfirmed": false,
+  "independentViewerComparisonPending": true,
+  "archives": {
+    "Galaxy-Flight-Deck-Completa-Windows.zip": {
+      "bytes": 730995348,
+      "sha256": "fc2f0d3ea3531f6720a55dadaf925c59eb538a6f712c294748e3e670fdfa7a24"
+    },
+    "Galaxy-Flight-Deck-Leve-Windows.zip": {
+      "bytes": 22686707,
+      "sha256": "e1f7805d717fb33559776f455012f22dbdd6b5cfddc938830ea07b41ba75987d"
+    }
+  }
+}

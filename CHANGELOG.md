@@ -4,6 +4,18 @@
 
 ## English
 
+### 0.8 — 2026-12-19
+
+- The existing collector now uses the pinned official RSI **sc-5.0.4** SDK and authenticated local TelemetryStream. Read-only; no game actions.
+- Dark native launcher with sidebar, live status cards and local **Game passphrase** settings. Optional storage uses Windows profile protection. The existing **Tablet password** is separate and preserved.
+- Preserves 0.7.2 tablet behavior: closing the QR window keeps sharing active; the launcher offers **Reopen QR Code** and **Disable tablet**. QR rendering failure leaves the address and tablet credentials available.
+- Thin MFD-style shield surfaces follow the model. One face has one number; two or four have per-face percentages. Confirmed zero hides only that surface while keeping its number; unavailable data is “—”. Total charge uses `shields.level` directly.
+- Reorganized flight layout and larger ship view. Verified monitor sizes no longer have internal scrollbars. Lite contains no ship models; Complete retains the same 251 verified models. Both editions use the same EXE and include SDK terms and third-party notices.
+
+**Alpha 5.0 setup:** Options → Comms, FOIP, VR & Head Tracking → **Game Telemetry = Yes**, **Local Services Access = Local Only**, **Game Telemetry Actions = No**. Enter the game passphrase in the PC launcher's **Settings**. Replace it if rejected; keep the existing tablet password. No legacy environment variable is required.
+
+**Validation:** 78 Python tests, 50 JavaScript tests, browser checks including 21:9, 9:21 and tablet sizes, and both packaged self-tests. Authenticated LIVE connection and one/four-face readings were observed. Target **5.0.0-LIVE.13459838**; the same log also recorded `Build(13468618)`, so exact build identification remains unresolved. Independent Viewer Raw Data comparison, real two-face behavior, individual-face discharge and a physical tablet remain pending. New screenshots use simulated telemetry. See the included validation report.
+
 ### 0.7.2-beta — 2026-12-18
 
 - The tablet window now resizes after network discovery and activation so **Enable access**, the address and QR code stay visible. A high-contrast block highlights the username and password.
@@ -64,6 +76,19 @@ Automatic **Approach** is included as a separate module in both [0.1.0-beta.4 ZI
 Published package history remains available in [GitHub Releases](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases).
 
 ## Português (Brasil)
+
+### 0.8 — 2026-12-19
+
+- Integração do coletor existente com o SDK oficial RSI **sc-5.0.4**, fixado no commit `6142464dc436238ea2b69ba714de5605272742ea`. Conexão autenticada ao TelemetryStream local; somente leitura, sem ações do jogo.
+- Lançador escuro com barra lateral, cartões de estado reais e Configurações para a **Passphrase do jogo**. Ela fica somente no PC; salvar usa a proteção do perfil do Windows. A **Senha do tablet** continua separada e é preservada.
+- Mantidos os recursos da 0.7.2: fechar o QR mantém o tablet ativo; **Reabrir QR Code** e **Desativar tablet** ficam no lançador. Falha no QR não esconde endereço nem credenciais do tablet.
+- Escudos no estilo MFD, com superfícies finas acompanhando o modelo: uma face tem um número; duas ou quatro mostram percentuais por face. Zero confirmado oculta apenas a superfície correspondente; ausência aparece como “—”. O total vem de `shields.level`, sem média das faces.
+- Voo reorganizado: nome da nave no título, escudo total e alertas acima à esquerda do 3D, contramedidas à direita, Sistemas sob o modelo e Assistências ao lado das reservas. Corrigida a rolagem interna nos tamanhos de monitor verificados.
+- Leve sem modelos de nave; Completa com os mesmos 251 modelos da 0.7.2, conferidos pelos hashes. Ambas usam o mesmo executável e incluem avisos, licenças e termos do SDK.
+
+**Configuração Alpha 5.0:** Options → Comms, FOIP, VR & Head Tracking → **Game Telemetry = Yes**, **Local Services Access = Local Only**, **Game Telemetry Actions = No**. Informe a passphrase em **Configurações** no lançador do PC. Se rejeitada, informe a nova; não é preciso alterar a senha do tablet. Esta integração não depende da variável antiga `GRPC_CLIENT_SERVER_ENABLED`.
+
+**Validação:** 78 testes Python, 50 JavaScript, verificações de navegador em 21:9, 9:21 e tablet e autotestes dos dois pacotes. Conexão autenticada real e leituras de uma e quatro faces foram observadas na instalação LIVE. Alvo **5.0.0-LIVE.13459838**; o log também registrou `Build(13468618)`, portanto a identificação exata ainda precisa ser conciliada. Comparação independente no Raw Data do Viewer, duas faces reais, descarga independente de uma face e tablet físico seguem pendentes. As novas imagens usam telemetria simulada. Consulte o relatório de validação incluído.
 
 ### 0.7.2-beta — 18/12/2026
 
