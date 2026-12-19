@@ -4,6 +4,15 @@
 
 ## English
 
+### 0.9 — 2026-12-19
+
+- Automatic Quantum view: preparation, reported ETA/distance, distance-based arrow and cooldown, with gunner priority and data expiry.
+- Offline PT-BR installer in the native launcher, English audio, original-file backups, preserved user.cfg settings and rollback on failure.
+- Background/manual checks for the latest stable GFD release; click to open its downloads, manual installation and nonblocking network errors.
+- Cleaner Reserves with applicable last-reading indicators retained.
+- 96 Python / 56 JavaScript tests, 60 quantum / 90 existing-mode browser layouts, packaged Lite/Complete self-tests and verified 0/251 model counts.
+- LIVE Galaxy state/spool/calibration/ETA/distance observed; target name was absent from the raw API. [Validation](docs/validation-0.9.md) · [Release](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/tag/v0.9).
+
 ### 0.8 — 2026-12-19
 
 - The existing collector now uses the pinned official RSI **sc-5.0.4** SDK and authenticated local TelemetryStream. Read-only; no game actions.
@@ -76,6 +85,15 @@ Automatic **Approach** is included as a separate module in both [0.1.0-beta.4 ZI
 Published package history remains available in [GitHub Releases](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases).
 
 ## Português (Brasil)
+
+### 0.9 — 2026-12-19
+
+- Tela Quantum automática: preparação, ETA/distância recebidos, seta por distância e resfriamento, com prioridade de Artilheiro e expiração.
+- Instalador offline PT-BR no lançador, áudio em inglês, backups, preservação das outras opções do user.cfg e rollback em falha.
+- Consulta automática/manual da última release estável do GFD; download por clique, instalação manual e falhas de rede sem bloquear o painel.
+- Reservas sem o parágrafo explicativo, mantendo os avisos de última leitura aplicáveis.
+- 96 testes Python / 56 JavaScript, 60 combinações quantum / 90 dos outros modos, autotestes Leve/Completa e contagem 0/251 modelos verificada.
+- Estado/carregamento/calibração/ETA/distância da Galaxy observados em LIVE; nome do destino ausente no pacote bruto. [Validação](docs/validation-0.9.md) · [Release](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/tag/v0.9).
 
 ### 0.8 — 2026-12-19
 

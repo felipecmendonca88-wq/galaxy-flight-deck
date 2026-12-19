@@ -1,0 +1,38 @@
+{
+  "version": "0.9",
+  "pythonTests": 96,
+  "javascriptTests": 56,
+  "quantumBrowserLayouts": 60,
+  "existingModeBrowserLayouts": 90,
+  "sourceBranch": "codex/sc-5-live-telemetry",
+  "sourceCommit": "80b9418c1eb75dd589233d6df1be1eade235f43b",
+  "simulatedPackagedSelfTests": {
+    "Leve": true,
+    "Completa": true
+  },
+  "sameExecutableSha256": "27282ca18d749a8ea59aa989b651ca65e4c5bba9010dd13f1651dacb47ad7f67",
+  "webAssetsMatchSource": true,
+  "quantumTravelChecked": true,
+  "translationInstallerChecked": true,
+  "updateCheckChecked": true,
+  "shipModels": {
+    "Leve": 0,
+    "Completa": 251
+  },
+  "sdkNoticesMatchPinnedSource": true,
+  "credentialLeakScanPassed": true,
+  "translationBytes": 12379917,
+  "translationSha256": "0b448e29d55af25488e8affac744140d97a7ed5b0f60932137a7b49928b73e38",
+  "liveQuantumStateEtaDistanceObserved": true,
+  "liveQuantumDestinationAbsentInObservedPacket": true,
+  "archives": {
+    "Galaxy-Flight-Deck-Leve-Windows.zip": {
+      "bytes": 25439844,
+      "sha256": "1cbbee503d1c8fdb80548b0630cb8e50aed5964f83b4673697b46bbcb6cf96bc"
+    },
+    "Galaxy-Flight-Deck-Completa-Windows.zip": {
+      "bytes": 733748485,
+      "sha256": "cc4581244d1c77a1d7768c4f166dd06404edce6a15492483f5a9f51a34577a51"
+    }
+  }
+}

@@ -1,4 +1,4 @@
-# Rights / Direitos — GFD 0.8
+# Rights / Direitos — GFD 0.9
 
 Historical review dated December 10, 2026; SDK attribution updated for 0.8. / Revisão histórica de 10/12/2026; atribuição do SDK atualizada para 0.8.
 
@@ -59,3 +59,9 @@ A existência técnica da API, os créditos e a distribuição gratuita não sub
 A licença MPL-2.0 preserva os direitos sobre as partes cobertas por ela, inclusive o acesso às fontes correspondentes. Isso não torna automaticamente todo o código próprio do GFD aberto. Consulte a [licença MPL-2.0](https://www.mozilla.org/en-US/MPL/2.0/) e seus [esclarecimentos](https://www.mozilla.org/en-US/MPL/2.0/FAQ/). Uma licença de software de terceiros também não concede, por si só, direitos sobre conteúdo da CIG.
 
 Este repositório publica os downloads, as imagens, as instruções e o histórico de versões. **O código-fonte próprio do aplicativo GFD não faz parte deste repositório nem do pacote de download atual.** As fontes dos componentes de terceiros seguem suas respectivas licenças.
+
+## Included PT-BR copy / Cópia PT-BR incluída — 0.9
+
+The offline installer uses the existing local PT-BR copy supplied by the user and exported on December 19, 2026. It does not download translations or claim an official localization. Game content and trademarks remain with their respective owners.
+
+O instalador offline usa a cópia PT-BR local fornecida pelo usuário e exportada em 19/12/2026. Não baixa traduções nem se apresenta como localização oficial. Conteúdo e marcas do jogo permanecem com seus respectivos titulares.
