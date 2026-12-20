@@ -1,6 +1,6 @@
 # Galaxy Flight Deck 0.9
 
-[English](#english) · [Português (Brasil)](#português-brasil) · [Changelog](CHANGELOG.md) · [Validation / Validação](docs/validation-0.9.md)
+[English](#english) · [Português (Brasil)](#português-brasil) · [Telas / Screens](#telas-do-gfd) · [Changelog](CHANGELOG.md) · [Validation / Validação](docs/validation-0.9.md)
 
 **A project by Hiddan · Projeto de Hiddan**
 
@@ -8,9 +8,150 @@
 >
 > Projeto independente de fã, sem afiliação, patrocínio ou endosso da CIG/RSI. Star Citizen, naves, modelos e marcas pertencem aos respectivos titulares.
 
-![GFD 0.9 quantum travel with distance-based progress, simulated telemetry](docs/images/25-quantum-0.9.png)
+**Downloads:** [Leve / Lite](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.9/Galaxy-Flight-Deck-Leve-Windows.zip) · [Completa / Complete](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/download/v0.9/Galaxy-Flight-Deck-Completa-Windows.zip) · [Release 0.9](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases/tag/v0.9)
 
-*GFD 0.9 example with simulated telemetry, marked in the image. / Exemplo da 0.9 com telemetria simulada, identificada na imagem.*
+## Telas do GFD
+
+**Screens / Galeria da versão 0.9.** Cada imagem mostra uma tela real do GFD com
+dados de demonstração. As capturas são identificadas como telemetria simulada.
+Clique em uma imagem para abrir em tamanho maior.
+
+*Actual GFD 0.9 screens with simulated data, labeled in each capture. Click an
+image to view it at full size.*
+
+### Voo / Flight
+
+O painel principal reúne velocidade, altitude, rumo, velocidade vertical, força G,
+reservas e assistências. Ao lado ficam a nave 3D, os escudos, os alertas e os
+sistemas recebidos do jogo.
+
+*The main flight view combines instruments, reserves and assists with the 3D
+ship, shield faces, alerts and reported system states.*
+
+![Voo na Galaxy: instrumentos, reservas, escudos e sistemas — GFD 0.9, telemetria simulada](docs/images/21-flight-0.9.png)
+
+### Aproximação / Approach
+
+Ao descer abaixo de 150 m de altura de radar válida, o GFD destaca a distância do
+solo, a velocidade vertical e o trem de pouso. O layout é reorganizado para a
+aproximação e retorna ao Voo quando as condições deixam de se aplicar.
+
+*Approach automatically emphasizes radar height, vertical speed and landing gear
+when descending below 150 m of valid radar height.*
+
+![Aproximação: altura de radar de 128 m, descida e trem baixado — GFD 0.9, telemetria simulada](docs/images/27-approach-0.9.png)
+
+### Artilheiro / Gunner
+
+Na função de artilheiro, as armas da estação ganham destaque. O painel mostra
+alimentação e prontidão de cada arma, mantendo nave 3D, escudos, sistemas e
+instrumentos compartilhados. O exemplo usa a torre dianteira da Ironclad.
+
+*Gunner prioritizes station weapons, their power and readiness, while retaining
+the ship reference, shields, systems and shared instruments.*
+
+![Artilheiro na Ironclad: duas armas da torre dianteira prontas — GFD 0.9, telemetria simulada](docs/images/28-gunner-0.9.png)
+
+### Jogador a pé / Player on foot
+
+Fora do assento, aparecem saúde, oxigênio, alimentação, hidratação, frequência
+cardíaca, temperaturas, ambiente e saldo conforme recebidos. O avatar humano 3D é
+ilustrativo e pode ser girado; não representa os equipamentos do personagem.
+
+*On-foot mode shows available vitals, personal reserves, environment and balance,
+with a rotatable illustrative 3D avatar.*
+
+![Jogador a pé: sinais vitais, avatar 3D e ambiente — GFD 0.9, telemetria simulada](docs/images/29-player-0.9.png)
+
+### EVA
+
+Em EVA, o avatar assume a pose flutuante e as leituras pessoais e ambientais
+continuam em destaque. A condição respirável e os valores dependem do que o jogo
+informa naquele momento.
+
+*EVA uses a floating avatar pose while retaining personal and environmental
+readings reported by the game.*
+
+![EVA: pose flutuante, oxigênio e ambiente — GFD 0.9, telemetria simulada](docs/images/30-eva-0.9.png)
+
+### Preparação do salto / Quantum preparation
+
+Durante o alinhamento, duas barras mostram separadamente o carregamento do drive
+e a calibração. O nome do alvo aparece quando enviado pela API.
+
+*While aligning, separate meters show drive spool and target calibration. The
+target name is displayed when the API supplies it.*
+
+![Preparação quantum: carregamento e calibração separados — GFD 0.9, telemetria simulada](docs/images/26-preparation-0.9.png)
+
+### Salto Quantum / Quantum travel
+
+Durante a viagem, tempo e distância restantes ficam em destaque. A seta acompanha
+a redução de distância desde a primeira leitura do trecho observado. Abrir o
+painel no meio do salto inicia a referência naquele ponto; o destino depende do
+envio do nome pela API.
+
+*Travel highlights the reported ETA and remaining distance. Progress follows
+decreasing distance from the first sample of the observed leg.*
+
+![Salto Quantum: tempo, distância e seta em 45% do trecho acompanhado — GFD 0.9, telemetria simulada](docs/images/25-quantum-0.9.png)
+
+### Lançador / Launcher
+
+O lançador reúne abertura do painel, acesso pelo tablet, configurações da
+telemetria e instalação da tradução PT-BR. No rodapé da lateral, verifica novas
+versões do GFD; quando há uma mais nova, oferece a página de download. A captura
+abaixo usa estados simulados, sem credenciais reais.
+
+*The launcher provides dashboard/tablet access, telemetry settings, the offline
+PT-BR installer and GFD version checks. This example uses synthetic states.*
+
+![Lançador 0.9: Painel, Tablet, Configurações, Tradução e Verificar atualizações — demonstração](docs/images/33-launcher-0.9.jpg)
+
+### Tablet
+
+O mesmo painel pode ser aberto no navegador do tablet pela rede local. Os blocos
+se reorganizam conforme a largura e o restante fica disponível por rolagem. O
+compartilhamento e o QR code são controlados pelo lançador.
+
+*The same dashboard runs in a tablet browser on the local network. Panels reflow
+to the available width; sharing and QR access are managed from the launcher.*
+
+![Painel de voo em layout de tablet — GFD 0.9, telemetria simulada](docs/images/35-tablet-flight-0.9.png)
+
+### Temas por fabricante / Manufacturer themes
+
+O visual acompanha o fabricante da nave identificada. Abaixo, exemplos da
+Hornet Mk II da Anvil e da Syulen da Gatac, com os mesmos instrumentos e cores
+interpretadas pelo GFD.
+
+*The identified manufacturer changes the GFD visual theme. Examples below show
+Anvil's Hornet Mk II and Gatac's Syulen.*
+
+**Anvil — F7A Hornet Mk II**
+
+![Tema Anvil na F7A Hornet Mk II — GFD 0.9, telemetria simulada](docs/images/31-anvil-0.9.png)
+
+**Gatac — Syulen**
+
+![Tema Gatac na Syulen — GFD 0.9, telemetria simulada](docs/images/32-gatac-0.9.png)
+
+### Ultrawide horizontal e vertical / Landscape and portrait
+
+Em telas horizontais largas, instrumentos e nave ficam lado a lado. Na vertical,
+os instrumentos vêm primeiro e a visualização da nave fica abaixo, aproveitando a
+proporção disponível.
+
+*Wide screens place instruments beside the ship. Portrait layouts put instruments
+first and the ship below.*
+
+**Horizontal / Landscape**
+
+![Layout ultrawide horizontal do GFD 0.9 — telemetria simulada](docs/images/22-ultrawide-0.9.png)
+
+**Vertical / Portrait**
+
+<a href="docs/images/23-portrait-0.9.png"><img src="docs/images/23-portrait-0.9.png" alt="Layout vertical do GFD 0.9 — telemetria simulada" width="380"></a>
 
 ## English
 
@@ -52,8 +193,6 @@ firewall configuration and writing a protected game folder can require permissio
 - **Cleaner Reserves:** readings and meters take priority. Applicable last-reading
   indicators remain next to their values.
 
-![Quantum spool and calibration example with simulated telemetry](docs/images/26-preparation-0.9.png)
-
 The dark launcher, separate game/tablet credentials, station weapons, MFD-style
 shield faces, manufacturer themes and persistent tablet sharing from 0.8 remain.
 
@@ -91,7 +230,7 @@ window resizing, 21:9 landscape and 9:21 portrait. Small screens scroll vertical
 
 [Flight and cleaner Reserves](docs/images/21-flight-0.9.png) · [Ultrawide](docs/images/22-ultrawide-0.9.png) · [Portrait](docs/images/23-portrait-0.9.png)
 
-![GFD 0.9 tablet example, simulated telemetry](docs/images/24-tablet-0.9.png)
+[Explore all screens with images and captions / Veja todas as telas com imagens e legendas](#telas-do-gfd)
 
 ### Validation and limits
 
