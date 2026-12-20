@@ -1,0 +1,29 @@
+GFD â€” local anatomical avatar preview
+
+Anatomical surface meshes:
+BodyParts3D, Â© The Database Center for Life Science licensed under
+CC Attribution-Share Alike 2.1 Japan.
+https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en
+
+Source: organui/skeleton-3d public/models/skeleton.glb
+https://github.com/organui/skeleton-3d/blob/main/docs/MODEL_PROVENANCE.md
+SHA-256: c68b05d97d70c4d33363bf71d9885c191eb25f61a82dbba935a726ddd8e60ac8
+The source curated/simplified 242 structures from BodyParts3D 3.0 via
+Kevin-Mattheus-Moerman/BodyParts3D, commit f0eeb6e.
+
+GFD adaptations: fitted atlas surfaces to the MakeHuman body rig;
+generated generic male/female visual proportions and standing/EVA/rest poses;
+applied a translucent cyan shader and a soft glow in the renderer.
+Adapted anatomical geometry remains licensed CC BY-SA 2.1 Japan.
+Both profiles derive from the same adult reference skeleton. They are
+illustrations, not a reading of the player's appearance or anatomy.
+
+Body surface and rig: MakeHuman Community, CC0-1.0.
+https://github.com/makehumancommunity/makehuman/tree/master/makehuman/data
+See https://creativecommons.org/publicdomain/zero/1.0/
+Adult female breast surface morphs are also from MakeHuman Community, CC0.
+Source paths, checksums and blend factors: MAKEHUMAN-MORPHS.json.
+These soft-tissue morphs affect the skin, not the skeletal atlas.
+
+Visual reference supplied by the user: https://www.dokterharun.com/
+The website's raster artwork is not included in the application.

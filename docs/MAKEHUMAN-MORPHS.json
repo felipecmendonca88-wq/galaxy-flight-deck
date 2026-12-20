@@ -1,0 +1,16 @@
+[
+  {
+    "file": "female-young-averagemuscle-averageweight-maxcup-averagefirmness.target",
+    "sourceUrl": "https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/targets/breast/female-young-averagemuscle-averageweight-maxcup-averagefirmness.target",
+    "sha256": "b5aaa1595cf4efcee69022fc60034d93ab6f6fc473e6f8e162e5526803b074bf",
+    "factor": 0.78,
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "female-young-averagemuscle-averageweight-averagecup-maxfirmness.target",
+    "sourceUrl": "https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/targets/breast/female-young-averagemuscle-averageweight-averagecup-maxfirmness.target",
+    "sha256": "31f1d91824fcbb98ccf52f2c4d20c8e7c77c77ae596c58d1cf91c34801552b60",
+    "factor": 0.3,
+    "license": "CC0-1.0"
+  }
+]

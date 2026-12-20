@@ -65,3 +65,18 @@ Este repositório publica os downloads, as imagens, as instruções e o históri
 The offline installer uses the existing local PT-BR copy supplied by the user and exported on December 19, 2026. It does not download translations or claim an official localization. Game content and trademarks remain with their respective owners.
 
 O instalador offline usa a cópia PT-BR local fornecida pelo usuário e exportada em 19/12/2026. Não baixa traduções nem se apresenta como localização oficial. Conteúdo e marcas do jogo permanecem com seus respectivos titulares.
+
+
+## Avatar — 0.9.1
+
+BodyParts3D, © The Database Center for Life Science licensed under CC
+Attribution-Share Alike 2.1 Japan. Adapted skeletal surfaces from
+[skeleton-3d](https://github.com/organui/skeleton-3d/blob/main/docs/MODEL_PROVENANCE.md)
+remain CC BY-SA 2.1 Japan. MakeHuman body, rig and surface morph data are CC0.
+[Attribution and adaptations](avatar-credits.txt) · [Skeletal licence](BODYPARTS3D-LICENSE.txt).
+These are illustrative generic adult profiles; no medical interpretation is made.
+The official SDK label identifies the protocol source, not official status for GFD.
+
+Superfícies anatômicas adaptadas permanecem sob CC BY-SA 2.1 Japan; corpo,
+rig e morphs MakeHuman são CC0. São perfis adultos genéricos e ilustrativos.
+O rótulo do SDK identifica a origem do protocolo, não torna o GFD oficial.

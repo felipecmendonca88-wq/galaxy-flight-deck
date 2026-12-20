@@ -4,6 +4,14 @@
 
 ## English
 
+### 0.9.1 — 2026-12-20
+
+- Detailed anatomical avatar, translucent body, manually selected Male/Female profiles and browser-persisted preference.
+- Modelled female bust, flatter male chest, distinct proportions and a fit checked from the front and both sides.
+- Skull, thorax, hands and feet registered to the body; standing, EVA and rest poses retained.
+- Clear official SDK / local gRPC footer, updated EN/PT-BR presentation and 32 new demonstration captures.
+- Component credits/licences included in Lite and Complete. [Release notes](docs/release-0.9.1.md) · [Validation](docs/validation-0.9.1.md).
+
 ### 0.9 — 2026-12-19
 
 - Automatic Quantum view: preparation, reported ETA/distance, distance-based arrow and cooldown, with gunner priority and data expiry.
@@ -85,6 +93,14 @@ Automatic **Approach** is included as a separate module in both [0.1.0-beta.4 ZI
 Published package history remains available in [GitHub Releases](https://github.com/felipecmendonca88-wq/galaxy-flight-deck/releases).
 
 ## Português (Brasil)
+
+### 0.9.1 — 20/12/2026
+
+- Avatar anatômico detalhado, corpo translúcido, perfis Masculino/Feminino manuais e escolha salva no navegador.
+- Busto feminino modelado, tórax masculino mais plano, proporções distintas e encaixe conferido de frente e dos dois perfis.
+- Crânio, tórax, mãos e pés ajustados ao corpo; mantidas poses de pé, EVA e repouso.
+- Rodapé identifica SDK oficial / gRPC local; apresentação EN/PT-BR e 32 capturas demonstrativas novas.
+- Créditos/licenças incluídos em Leve e Completa. [Notas](docs/release-0.9.1.md) · [Validação](docs/validation-0.9.1.md).
 
 ### 0.9 — 2026-12-19
 

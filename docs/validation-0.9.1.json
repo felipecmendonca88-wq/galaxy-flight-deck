@@ -1,0 +1,36 @@
+{
+  "version": "0.9.1",
+  "pythonTests": 96,
+  "javascriptTests": 64,
+  "quantumBrowserLayouts": 60,
+  "existingModeBrowserLayouts": 90,
+  "avatarLanguageProfilePoseCombinations": 12,
+  "avatarSavedPreferenceChecked": true,
+  "avatarBothSideViewsChecked": true,
+  "newDemonstrationImages": 32,
+  "sourceBranch": "codex/release-0.9.1",
+  "sourceCommit": "bb03d83b01dec2a388faced3a355c45c93113c45",
+  "sameExecutableSha256": "67f9412c276ed3f707ed5d5eedffc948d5827129c2614f1b2e13919c34be5681",
+  "simulatedPackagedSelfTests": {
+    "Leve": true,
+    "Completa": true
+  },
+  "webAssetsMatchSource": true,
+  "sdkNoticesMatchPinnedSource": true,
+  "shipModels": {
+    "Leve": 0,
+    "Completa": 251
+  },
+  "noPrivateRuntimeFilesBundled": true,
+  "credentialLeakScanPassed": true,
+  "archives": {
+    "Galaxy-Flight-Deck-Leve-Windows.zip": {
+      "bytes": 34947574,
+      "sha256": "91e50b8377ca6308155e8c5b5d95f51593e5c21f25c74665dc8672e5dd03c74a"
+    },
+    "Galaxy-Flight-Deck-Completa-Windows.zip": {
+      "bytes": 743256247,
+      "sha256": "4bd912df794d5cf0ccf16f856f41d4aebefb180addaea1854f4196698ca69308"
+    }
+  }
+}
